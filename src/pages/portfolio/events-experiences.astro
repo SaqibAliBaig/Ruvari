@@ -1,0 +1,93 @@
+---
+import ExpertiseShowcase, { type ShowcaseCard } from '../../components/ExpertiseShowcase.astro';
+
+const cards: ShowcaseCard[] = [
+  {
+    id: '01',
+    info: 'Live Production',
+    title: 'Event Management',
+    description:
+      'Structured scheduling, vendor coordination, and crisp on-ground execution from initial blueprint to final curtain.',
+    spec: 'End-to-End · Run-of-Show',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '02',
+    info: 'Stage Presence',
+    title: 'Hosting & Anchoring',
+    description:
+      'Articulate, energetic stage anchoring that keeps event pacing sharp and connects effortlessly with diverse audiences.',
+    spec: 'Summits · Live Audience',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '03',
+    info: 'Spatial Identity',
+    title: 'Event Branding',
+    description:
+      'Cohesive visual systems across stage backdrops, standees, registration desks, lanyards, and directional wayfinding.',
+    spec: 'Stage LED · Collateral',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '04',
+    info: 'Executive Summits',
+    title: 'Corporate Conclaves',
+    description:
+      'High-stakes business gatherings curated with refined pacing, executive polish, and seamless session transitions.',
+    spec: 'Keynotes · Leadership',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '05',
+    info: 'Live Dialogue',
+    title: 'Panel Moderation',
+    description:
+      'Thoughtful speaker facilitation turning executive panels and fireside chats into engaging, memorable conversations.',
+    spec: 'Fireside · Q&A Flow',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '06',
+    info: 'Experiential Design',
+    title: 'Event Styling',
+    description:
+      'Bespoke visual styling blending spatial layout, thematic accents, lighting cues, and warm hospitality.',
+    spec: 'Spatial · Aesthetic',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '07',
+    info: 'Show Direction',
+    title: 'Awards & Showcases',
+    description:
+      'High-energy recognition ceremonies and cultural showcases choreographed for smooth cues and lasting crowd momentum.',
+    spec: 'Stage Flow · Recognition',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '08',
+    info: 'Attendee Experience',
+    title: 'Guest Journey Design',
+    description:
+      'Intentional arrival flows, welcome kits, photo zones, and interactive touchpoints built around attendee comfort.',
+    spec: 'Check-In · Touchpoints',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '09',
+    info: 'Backstage Ops',
+    title: 'Speaker Coordination',
+    description:
+      'Tight cue sheets, AV readiness checks, and calm speaker briefings ensuring zero stage delays.',
+    spec: 'Cue Sheets · Briefings',
+    image: '/images/creative-mockup.jpg',
+  },
+];
+---
+
+<ExpertiseShowcase
+  pageTitle="Events & Experiences"
+  subtitle="Live moments orchestrated with energy, poise, and precision."
+  cards={cards}
+/>

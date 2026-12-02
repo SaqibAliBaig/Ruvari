@@ -1,0 +1,370 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About · Rahul Kumar | RUVARI" description="Design, people and data — one point of view. Learn about Rahul Kumar's background, education and career journey." activeNav="About">
+  <section class="about-hero">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Left portrait block as in slide 03 -->
+        <div class="about-portrait-card">
+          <div class="portrait-box">
+            <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#6DAFFD" stroke-width="1.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <div class="label-box">YOUR PHOTOGRAPH</div>
+          </div>
+          <div class="portrait-caption">
+            <strong>Rahul Kumar</strong>
+            <span>Designer · HR Professional · Business Analyst</span>
+          </div>
+        </div>
+
+        <!-- Right narrative content -->
+        <div class="about-narrative">
+          <span class="section-sub">ABOUT</span>
+          <h1 class="page-headline">Design, people and data — one point of view.</h1>
+          <p class="lead-text">
+            I'm Rahul Kumar. I began in technology, grew into business and people strategy, and kept designing throughout. RUVARI is where those worlds meet.
+          </p>
+
+          <p class="body-p">
+            Whether designing a high-impact corporate brand identity, evaluating analytics for operational decisions, or moderating large-scale conclaves and events, the mission remains identical: creating meaningful connection through clarity, design aesthetics, and human empathy.
+          </p>
+
+          <!-- Education Section (slide 03) -->
+          <div class="education-block">
+            <h3 class="block-title">Education</h3>
+            <div class="edu-cards-grid">
+              <div class="edu-card">
+                <span class="edu-tag">EDUCATION</span>
+                <h4>BCA</h4>
+                <p>Bachelor of Computer Applications</p>
+                <span class="edu-meta">Strong foundation in computer science, software logic, and digital systems.</span>
+              </div>
+              <div class="edu-card">
+                <span class="edu-tag">EDUCATION</span>
+                <h4>MBA</h4>
+                <p>Business Analytics & HR</p>
+                <span class="edu-meta">Specialized in human capital management, organizational behaviour, and predictive analytics.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Step Professional Journey (Slide 03) -->
+  <section class="section-journey">
+    <div class="container">
+      <div class="journey-header">
+        <span class="section-sub">PROFESSIONAL JOURNEY</span>
+        <h2 class="section-title">A five-step progression</h2>
+        <p class="section-desc">How technical foundations evolved into creative direction and executive advisory.</p>
+      </div>
+
+      <div class="journey-track">
+        <!-- Step 1 -->
+        <div class="journey-step card-lift">
+          <div class="step-num">01</div>
+          <div class="step-badge">Education</div>
+          <h4>BCA → MBA</h4>
+          <p>Technical foundation in software and computing followed by postgraduate specialization in Business Analytics & Human Resources.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="journey-step card-lift">
+          <div class="step-num">02</div>
+          <div class="step-badge">Design & Branding</div>
+          <h4>Visual Communication</h4>
+          <p>Building creative identities, publication design, exhibition systems, and typography-forward brand collateral.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="journey-step card-lift">
+          <div class="step-num">03</div>
+          <div class="step-badge">Talent & HR</div>
+          <h4>People Strategy</h4>
+          <p>Orchestrating talent acquisition, culture development, employer branding, and HR process excellence.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="journey-step card-lift">
+          <div class="step-num">04</div>
+          <div class="step-badge">Events & Hosting</div>
+          <h4>Stage & Moderation</h4>
+          <p>Anchoring summits, organizing corporate conclaves, and designing live experiential interactions.</p>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="journey-step card-lift highlighted-step">
+          <div class="step-num" style="color: var(--color-primary);">05</div>
+          <div class="step-badge" style="background: var(--color-primary); color: #fff;">Today</div>
+          <h4 style="color: var(--color-primary);">RUVARI</h4>
+          <p>Bringing branding, events, people strategy, and analytical insight under one seamless studio name.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy Callout -->
+  <section class="about-quote-section">
+    <div class="container text-center">
+      <blockquote class="about-quote">
+        “Good design is not decorative — it is structural clarity, human connection, and purposeful communication.”
+      </blockquote>
+      <a href="/portfolio" class="btn-cta btn-cta-primary" style="margin-top: 2rem;">
+        Explore the Work &rarr;
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .about-hero {
+    padding: 6rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 4.5rem;
+    align-items: flex-start;
+  }
+
+  .about-portrait-card {
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 16px 32px -10px rgba(0,0,0,0.06);
+  }
+
+  .portrait-box {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, rgba(109,175,253,0.12) 0%, rgba(243,244,246,0.6) 100%);
+    border: 1.5px dashed var(--color-primary);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .label-box {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    color: var(--color-gray-600);
+    margin-top: 0.75rem;
+  }
+
+  .portrait-caption strong {
+    display: block;
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .portrait-caption span {
+    font-size: 0.9rem;
+    color: var(--color-gray-600);
+  }
+
+  .section-sub {
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-headline {
+    font-size: clamp(2.2rem, 4vw, 3.25rem);
+    color: var(--color-black);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .lead-text {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--color-black);
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+  }
+
+  .body-p {
+    font-size: 1.05rem;
+    color: var(--color-gray-600);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .block-title {
+    font-size: 1.35rem;
+    margin-bottom: 1.25rem;
+    color: var(--color-black);
+  }
+
+  .edu-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--color-gray-50);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+
+  .edu-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-primary);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+
+  .edu-card h4 {
+    font-size: 1.5rem;
+    color: var(--color-black);
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-card p {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-gray-800);
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-meta {
+    font-size: 0.85rem;
+    color: var(--color-gray-600);
+    line-height: 1.5;
+    display: block;
+  }
+
+  /* Journey Section */
+  .section-journey {
+    padding: 6.5rem 0;
+    background-color: var(--color-gray-50);
+  }
+
+  .journey-header {
+    max-width: 650px;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    color: var(--color-black);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-desc {
+    font-size: 1.15rem;
+    color: var(--color-gray-600);
+  }
+
+  .journey-track {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+  }
+
+  .journey-step {
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step-num {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-gray-400);
+    margin-bottom: 0.75rem;
+  }
+
+  .step-badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: var(--color-gray-100);
+    color: var(--color-gray-800);
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    margin-bottom: 1rem;
+  }
+
+  .journey-step h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .journey-step p {
+    font-size: 0.9rem;
+    color: var(--color-gray-600);
+    line-height: 1.55;
+  }
+
+  .highlighted-step {
+    border-color: var(--color-primary);
+    box-shadow: 0 10px 25px -5px rgba(109, 175, 253, 0.25);
+  }
+
+  /* Quote Section */
+  .about-quote-section {
+    padding: 6.5rem 0;
+    background: #FFFFFF;
+  }
+
+  .about-quote {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--color-black);
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  @media (max-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    .journey-track {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .edu-cards-grid {
+      grid-template-columns: 1fr;
+    }
+    .journey-track {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

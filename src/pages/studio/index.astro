@@ -1,0 +1,536 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StudioHeader from '../../components/StudioHeader.astro';
+---
+
+<Layout
+  title="Home · RUVARI Studio"
+  description="We are Ruvari Studio, Designed to Connect. An Experience Intelligence Studio built around People, Ideas, Strategy, Experiences, and Connection."
+  activeNav="Studio"
+  hideChrome={true}
+>
+  <div class="sh-viewport">
+    <StudioHeader active="home" />
+
+    <!-- Locked Single-Viewport Split Hero ("Designed to Connect") -->
+    <section class="sh-split" aria-label="RUVARI Studio Home">
+      <!-- Left White Editorial Column -->
+      <div class="sh-left">
+        <div class="sh-left-body">
+          <div class="sh-eyebrow anim-in" style="--d: 0.04s;">
+            <span class="sh-eyebrow-dot" aria-hidden="true"></span>
+            <span>We are Ruvari Studio,</span>
+          </div>
+
+          <h1 class="sh-headline anim-in" style="--d: 0.1s;">
+            <span class="sh-hl-plain">Designed to</span>
+            <span class="sh-hl-box">Connect</span>
+          </h1>
+
+          <div class="sh-framework anim-in" style="--d: 0.15s;">
+            <p class="sh-framework-lead">
+              An <strong>Experience Intelligence Studio</strong> built around
+            </p>
+            <div class="sh-flow-strip" aria-label="People to Ideas to Strategy to Experiences to Connection">
+              <span>People</span>
+              <span class="sh-flow-arrow" aria-hidden="true">→</span>
+              <span>Ideas</span>
+              <span class="sh-flow-arrow" aria-hidden="true">→</span>
+              <span>Strategy</span>
+              <span class="sh-flow-arrow" aria-hidden="true">→</span>
+              <span>Experiences</span>
+              <span class="sh-flow-arrow" aria-hidden="true">→</span>
+              <span class="sh-flow-end">Connection</span>
+            </div>
+          </div>
+
+          <p class="sh-desc anim-in" style="--d: 0.2s;">
+            We bring design, events and creative thinking together to help brands, people and communities connect, engage and grow.
+          </p>
+
+          <!-- Primary CTA: Opens Dedicated /studio/overview Page -->
+          <div class="sh-cta-wrap anim-in" style="--d: 0.25s;">
+            <a href="/studio/overview" class="sh-visit-btn">
+              <span class="sh-visit-fill" aria-hidden="true"></span>
+              <span>Visit studio</span>
+              <svg class="sh-visit-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Capability Strip -->
+        <div class="sh-footer-strip anim-in" style="--d: 0.28s;">
+          <span>Graphic Design</span>
+          <span class="sh-sep">·</span>
+          <span>Branding</span>
+          <span class="sh-sep">·</span>
+          <span>HR</span>
+          <span class="sh-sep">·</span>
+          <span>Analytics</span>
+          <span class="sh-sep">·</span>
+          <span>Events</span>
+        </div>
+      </div>
+
+      <!-- Right Sky-Blue Panel (#6DAFFD + Centered White Circle + Portrait + 4 Floating Pills) -->
+      <div class="sh-right">
+        <div class="sh-stage anim-in" style="--d: 0.12s;">
+          <div class="sh-circle" aria-hidden="true"></div>
+
+          <img
+            src="/images/rahul-hero.png"
+            alt="Rahul V Kumar — Founder of RUVARI"
+            class="sh-portrait"
+            draggable="false"
+          />
+
+          <span class="sh-pill sh-pill-brand">
+            <span class="sh-dot sh-dot-blue" aria-hidden="true"></span>
+            <span>Brand design</span>
+          </span>
+
+          <span class="sh-pill sh-pill-analytics">
+            <span class="sh-dot sh-dot-dark" aria-hidden="true"></span>
+            <span>Analytics</span>
+          </span>
+
+          <span class="sh-pill sh-pill-events">
+            <span class="sh-dot sh-dot-dark" aria-hidden="true"></span>
+            <span>Events</span>
+          </span>
+
+          <span class="sh-pill sh-pill-hr">
+            <span class="sh-dot sh-dot-blue" aria-hidden="true"></span>
+            <span>HR &amp; talent</span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .sh-viewport {
+    height: 100vh;
+    max-height: 100vh;
+    min-height: 540px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    color: var(--color-black);
+    overflow: hidden;
+  }
+
+  @keyframes shFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .anim-in {
+    animation: shFadeUp 0.68s var(--ease-expo) var(--d, 0s) both;
+  }
+
+  /* =========================================================
+     EXACT SINGLE-VIEWPORT 2-COLUMN SPLIT
+     ========================================================= */
+  .sh-split {
+    flex: 1;
+    min-height: 0;
+    height: calc(100vh - 74px);
+    display: grid;
+    grid-template-columns: 53% 47%;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  /* Left White Editorial Panel */
+  .sh-left {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1.4rem, 3.6vh, 2.75rem) clamp(1.5rem, 2.6vw, 3rem) clamp(1.1rem, 2.6vh, 1.85rem) clamp(1.85rem, 4.6vw, 4.85rem);
+  }
+
+  .sh-left-body {
+    margin: auto 0;
+    max-width: 580px;
+  }
+
+  .sh-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: clamp(0.84rem, 1.08vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--color-navy);
+    margin-bottom: clamp(0.7rem, 1.8vh, 1.15rem);
+  }
+
+  .sh-eyebrow-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .sh-headline {
+    font-family: var(--font-heading);
+    font-size: clamp(2.4rem, min(4.6vw, 7.2vh), 4.35rem);
+    line-height: 1.05;
+    color: var(--color-black);
+    margin-bottom: clamp(1rem, 2.4vh, 1.55rem);
+    letter-spacing: -0.005em;
+  }
+
+  .sh-hl-plain {
+    display: block;
+    margin-bottom: 0.12em;
+  }
+
+  .sh-hl-box {
+    display: inline-block;
+    background: var(--color-primary);
+    color: var(--color-black);
+    padding: 0.04em 0.34em 0.1em 0.24em;
+    border-radius: 16px;
+    line-height: 1.04;
+  }
+
+  /* Studio Framework Lead + People → Ideas → Strategy → Experiences → Connection */
+  .sh-framework {
+    margin-bottom: clamp(0.9rem, 2.1vh, 1.35rem);
+  }
+
+  .sh-framework-lead {
+    font-size: clamp(0.9rem, min(1.12vw, 1.95vh), 1.05rem);
+    line-height: 1.5;
+    color: var(--color-gray-600);
+    margin-bottom: 0.55rem;
+  }
+
+  .sh-framework-lead strong {
+    color: var(--color-navy);
+    font-weight: 700;
+  }
+
+  .sh-flow-strip {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 13px;
+    background: #F3F8FF;
+    border: 1px solid #DCEBFE;
+    font-size: clamp(0.8rem, 0.95vw, 0.9rem);
+    font-weight: 600;
+    color: var(--color-navy);
+    line-height: 1.35;
+  }
+
+  .sh-flow-arrow {
+    color: var(--color-primary-dark);
+    font-weight: 700;
+  }
+
+  .sh-flow-end {
+    color: var(--color-navy-deep);
+    font-weight: 700;
+  }
+
+  .sh-desc {
+    font-size: clamp(0.9rem, min(1.12vw, 1.95vh), 1.06rem);
+    line-height: 1.62;
+    color: var(--color-gray-600);
+    max-width: 520px;
+    margin-bottom: clamp(1.2rem, 2.8vh, 1.95rem);
+  }
+
+  .sh-visit-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: clamp(44px, 6vh, 52px);
+    padding: 0 1.9rem;
+    border-radius: 9999px;
+    background: var(--color-navy);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: clamp(0.9rem, 1.05vw, 0.98rem);
+    box-shadow: 0 12px 26px -10px rgba(20, 35, 54, 0.36);
+    transition: color 0.3s ease, transform 0.32s var(--ease-expo), box-shadow 0.32s ease;
+  }
+
+  .sh-visit-fill {
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: var(--color-primary);
+    transform: translateY(105%);
+    transition: transform 0.42s var(--ease-expo);
+  }
+
+  .sh-visit-arrow {
+    transition: transform 0.32s var(--ease-expo);
+  }
+
+  .sh-visit-btn:hover {
+    color: var(--color-navy-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -8px rgba(109, 175, 253, 0.48);
+  }
+
+  .sh-visit-btn:hover .sh-visit-fill {
+    transform: translateY(0);
+  }
+
+  .sh-visit-btn:hover .sh-visit-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .sh-footer-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    font-size: clamp(0.76rem, 0.9vw, 0.85rem);
+    font-weight: 500;
+    color: var(--color-gray-600);
+  }
+
+  .sh-sep {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     RIGHT SKY-BLUE VISUAL PANEL (PERFECTLY FRAMED IN 100VH)
+     ========================================================= */
+  .sh-right {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    background: linear-gradient(155deg, #74B4FD 0%, #6DAFFD 100%);
+    overflow: hidden;
+  }
+
+  .sh-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sh-circle {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: min(74%, 66vh);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 24px 60px rgba(20, 35, 54, 0.12);
+    z-index: 1;
+  }
+
+  .sh-portrait {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: 2;
+    height: min(104%, 80vh);
+    width: auto;
+    max-width: none;
+    transform: translate(-50%, 16%);
+    filter: drop-shadow(0 18px 28px rgba(20, 35, 54, 0.16));
+    user-select: none;
+    pointer-events: none;
+    display: block;
+  }
+
+  .sh-pill {
+    position: absolute;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: clamp(0.5rem, 1.05vh, 0.72rem) clamp(0.95rem, 1.4vw, 1.3rem);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    color: var(--color-black);
+    font-size: clamp(0.76rem, 0.95vw, 0.88rem);
+    font-weight: 700;
+    box-shadow: 0 12px 28px -8px rgba(14, 28, 48, 0.18);
+    white-space: nowrap;
+    transition: transform 0.35s var(--ease-expo), box-shadow 0.35s ease;
+  }
+
+  .sh-pill:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px -8px rgba(14, 28, 48, 0.24);
+  }
+
+  .sh-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .sh-dot-blue {
+    background: var(--color-primary);
+  }
+
+  .sh-dot-dark {
+    background: var(--color-black);
+  }
+
+  .sh-pill-brand {
+    top: 22%;
+    left: 5%;
+  }
+
+  .sh-pill-analytics {
+    top: 14%;
+    right: 6%;
+  }
+
+  .sh-pill-events {
+    bottom: 20%;
+    left: 5%;
+  }
+
+  .sh-pill-hr {
+    bottom: 28%;
+    right: 6%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-in {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .sh-viewport {
+      height: auto;
+      max-height: none;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: visible;
+    }
+    .sh-split {
+      height: auto;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      overflow: visible;
+    }
+    .sh-left {
+      padding: 2rem 1.25rem 1.85rem;
+      gap: 1.5rem;
+    }
+    .sh-left-body {
+      margin: 0;
+      max-width: 100%;
+    }
+    .sh-right {
+      height: 430px;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+    }
+    .sh-circle {
+      width: 300px;
+    }
+    .sh-portrait {
+      height: 420px;
+      transform: translate(-50%, 16%);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sh-left {
+      padding: 1.65rem 1.1rem 1.5rem;
+    }
+    .sh-headline {
+      font-size: clamp(2.15rem, 10vw, 3rem);
+    }
+    .sh-flow-strip {
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.78rem;
+      gap: 0.32rem;
+    }
+    .sh-desc {
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+    }
+    .sh-visit-btn {
+      height: 46px;
+      width: 100%;
+      justify-content: center;
+    }
+    .sh-footer-strip {
+      font-size: 0.76rem;
+      justify-content: center;
+      padding-top: 0.25rem;
+    }
+    .sh-right {
+      height: 385px;
+    }
+    .sh-circle {
+      width: min(72vw, 265px);
+      top: 53%;
+    }
+    .sh-portrait {
+      height: min(90vw, 355px);
+      transform: translate(-50%, 15%);
+    }
+    .sh-pill {
+      padding: 0.38rem 0.72rem;
+      font-size: 0.72rem;
+      gap: 0.38rem;
+    }
+    .sh-dot {
+      width: 8px;
+      height: 8px;
+    }
+    .sh-pill-brand {
+      top: 9%;
+      left: 4%;
+    }
+    .sh-pill-analytics {
+      top: 9%;
+      right: 4%;
+    }
+    .sh-pill-events {
+      bottom: 9%;
+      left: 4%;
+    }
+    .sh-pill-hr {
+      bottom: 9%;
+      right: 4%;
+    }
+  }
+</style>

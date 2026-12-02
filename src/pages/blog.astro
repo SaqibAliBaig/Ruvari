@@ -1,0 +1,311 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const posts = [
+  {
+    id: 1,
+    title: 'Editorial Clarity: Why Typography Governs Brand Trust',
+    category: 'Creativity',
+    readTime: '5 min read',
+    excerpt: 'How serif editorial choices combined with modern sans interfaces create authority and timeless appeal.',
+    date: 'Nov 2026',
+    accentColor: '#EDF5FF',
+    iconColor: '#6DAFFD'
+  },
+  {
+    id: 2,
+    title: 'The Modern Talent Architecture: Beyond Conventional HR',
+    category: 'HR',
+    readTime: '6 min read',
+    excerpt: 'Connecting organizational values with employee agency and design-driven internal communication.',
+    date: 'Nov 2026',
+    accentColor: '#FAFAFA',
+    iconColor: '#0A0A0A'
+  },
+  {
+    id: 3,
+    title: 'Decision Intelligence: Merging Business Analytics with Creative Intuition',
+    category: 'Analytics',
+    readTime: '4 min read',
+    excerpt: 'Why data metrics without visual hierarchy fail executive decisions — and how to fix your reporting layer.',
+    date: 'Oct 2026',
+    accentColor: '#EDF5FF',
+    iconColor: '#6DAFFD'
+  },
+  {
+    id: 4,
+    title: 'The Art of the Live Conclave: Anchoring High-Stakes Summits',
+    category: 'Business',
+    readTime: '5 min read',
+    excerpt: 'Pacing, presence, and structural stage design that turn conferences into memorable community experiences.',
+    date: 'Oct 2026',
+    accentColor: '#FAFAFA',
+    iconColor: '#0A0A0A'
+  }
+];
+---
+
+<Layout title="Blog & Insights | RUVARI" description="Thought leadership on Creativity, Business, HR and Analytics by Rahul Kumar." activeNav="Blog">
+  <section class="blog-hero">
+    <div class="container">
+      <div class="blog-header-bar">
+        <div>
+          <span class="section-sub">BLOG</span>
+          <h1 class="page-headline">Insights</h1>
+        </div>
+
+        <!-- Filter tabs matching Slide 07 & 10 -->
+        <div class="blog-filters">
+          <button class="blog-filter-btn active" data-cat="all">All</button>
+          <button class="blog-filter-btn" data-cat="Creativity">Creativity</button>
+          <button class="blog-filter-btn" data-cat="Business">Business</button>
+          <button class="blog-filter-btn" data-cat="HR">HR</button>
+          <button class="blog-filter-btn" data-cat="Analytics">Analytics</button>
+        </div>
+      </div>
+
+      <!-- Blog Posts Grid (Slide 07) -->
+      <div class="blog-posts-grid" id="blog-posts-grid">
+        {posts.map((post) => (
+          <article class="blog-card card-lift" data-category={post.category}>
+            <div class="blog-card-media" style={`background-color: ${post.accentColor};`}>
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke={post.iconColor} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+
+            <div class="blog-card-body">
+              <div class="blog-meta">
+                <span class="blog-category-tag">{post.category}</span>
+                <span class="blog-read-time">{post.readTime}</span>
+              </div>
+              <h2 class="blog-title">{post.title}</h2>
+              <p class="blog-excerpt">{post.excerpt}</p>
+              
+              <div class="blog-footer">
+                <span class="blog-date">{post.date}</span>
+                <span class="read-more-link hover-underline">Read article &rarr;</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .blog-hero {
+    padding: 5.5rem 0 8rem;
+  }
+
+  .blog-header-bar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3.5rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .section-sub {
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-headline {
+    font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+    color: var(--color-black);
+    line-height: 1.1;
+  }
+
+  /* Filter tabs from Slide 07 */
+  .blog-filters {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .blog-filter-btn {
+    padding: 0.45rem 1.15rem;
+    border-radius: 9999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-gray-600);
+    background: var(--color-gray-100);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+  }
+
+  .blog-filter-btn:hover {
+    background: var(--color-gray-200);
+    color: var(--color-black);
+  }
+
+  .blog-filter-btn.active {
+    background: var(--color-black);
+    color: var(--color-white);
+  }
+
+  /* Grid layout */
+  .blog-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.25rem;
+  }
+
+  .blog-card {
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .blog-card-media {
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .blog-card-body {
+    padding: 2.25rem 2rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .blog-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+  }
+
+  .blog-category-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .blog-read-time {
+    font-size: 0.85rem;
+    color: var(--color-gray-600);
+  }
+
+  .blog-title {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    margin-bottom: 0.85rem;
+    color: var(--color-black);
+  }
+
+  .blog-excerpt {
+    font-size: 1.05rem;
+    color: var(--color-gray-600);
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+  }
+
+  .blog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.95rem;
+  }
+
+  .blog-date {
+    color: var(--color-gray-400);
+    font-weight: 600;
+  }
+
+  .read-more-link {
+    font-weight: 700;
+    color: var(--color-black);
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    .blog-hero {
+      padding: 2.25rem 0 4rem;
+    }
+    .blog-header-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      gap: 1.1rem;
+    }
+    .blog-filters {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .blog-filters::-webkit-scrollbar {
+      display: none;
+    }
+    .blog-filter-btn {
+      flex-shrink: 0;
+      font-size: 0.86rem;
+      padding: 0.48rem 1rem;
+    }
+    .blog-posts-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .blog-card-media {
+      height: 165px;
+    }
+    .blog-card-body {
+      padding: 1.4rem 1.25rem;
+    }
+    .blog-title {
+      font-size: 1.28rem;
+    }
+    .blog-excerpt {
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+    }
+  }
+</style>
+
+<script>
+  // Simple client-side category filter for blog
+  const catBtns = document.querySelectorAll('.blog-filter-btn');
+  const postCards = document.querySelectorAll('.blog-card');
+
+  catBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      catBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cat = btn.getAttribute('data-cat');
+      postCards.forEach(card => {
+        const itemCat = card.getAttribute('data-category');
+        if (cat === 'all' || itemCat === cat) {
+          (card as HTMLElement).style.display = 'flex';
+        } else {
+          (card as HTMLElement).style.display = 'none';
+        }
+      });
+    });
+  });
+</script>

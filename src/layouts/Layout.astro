@@ -1,0 +1,226 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: 'Home' | 'About' | 'Services' | 'My Expertise' | 'Portfolio' | 'Studio' | 'Blog' | 'Testimonials' | 'Contact';
+  hideChrome?: boolean;
+  hideFooter?: boolean;
+}
+
+const {
+  title = "RUVARI · Designed to connect",
+  description = "Rahul V Kumar — a creative professional with an interest in design, people, business and analytics.",
+  activeNav = "Home",
+  hideChrome = false,
+  hideFooter = false
+} = Astro.props;
+
+const navItems = [
+  { name: 'Home', href: '/' },
+  { name: 'Testimonials', href: '/testimonials' },
+  { name: 'Blog', href: '/blog' },
+  { name: 'Contact', href: '/contact' }
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- Open Graph / Meta for SEO -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="RUVARI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles/global.css" />
+  </head>
+  <body>
+    {!hideChrome && (
+      <>
+        <!-- Sticky Desktop & Mobile Navigation (as in slide 9 & 8) -->
+        <header class="header-sticky">
+      <div class="container-wide nav-inner">
+        <a href="/" class="brand-logo" aria-label="RUVARI Homepage">
+          <img src="/images/ruvari-logo.png" alt="RUVARI — Designed to Connect" width="193" height="71" />
+        </a>
+
+        <!-- Desktop Navigation: Constant 4 Links (Home, Testimonials, Blog, Contact) -->
+        <nav class="nav-links" aria-label="Primary Navigation">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class={`nav-link ${activeNav === item.name ? 'active' : ''}`}
+              aria-current={activeNav === item.name ? 'page' : undefined}
+            >
+              {item.name}
+            </a>
+          ))}
+        </nav>
+
+        <!-- Right Balance Column & Mobile Trigger -->
+        <div class="nav-end">
+          <button id="mobile-menu-open" class="mobile-menu-btn" aria-label="Open Navigation Menu">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Full-screen Overlay Menu -->
+    <div id="mobile-overlay" class="mobile-overlay" aria-hidden="true">
+      <div class="mobile-overlay-header">
+        <span class="brand-logo" style="color: #FFFFFF;">RUVARI</span>
+        <button id="mobile-menu-close" style="background: none; border: none; color: #FFFFFF; cursor: pointer; padding: 0.5rem;" aria-label="Close Navigation Menu">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-overlay-links">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class={`mobile-overlay-link ${activeNav === item.name ? 'active' : ''}`}
+          >
+            {item.name}
+          </a>
+        ))}
+      </nav>
+
+      <div class="mobile-overlay-socials">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/the_ruvari?fqnt=cm1zMzg4MTA4NGN5" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/share/1SGKE76Prk/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/company/the-ruvari-events/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+        <!-- Google Business Page -->
+        <a href="https://share.google/TgjkSNEsgoXY3yzqH" target="_blank" rel="noopener noreferrer" aria-label="Google Business Page">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </a>
+      </div>
+    </div>
+      </>
+    )}
+
+    <!-- Main Content Slot -->
+    <main>
+      <slot />
+    </main>
+
+    {!hideChrome && !hideFooter && (
+      <!-- Global Footer -->
+      <footer class="site-footer">
+      <div class="container-wide">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <span class="brand-logo" style="color: #FFFFFF; font-size: 1.8rem; display: block; margin-bottom: 0.75rem;">RUVARI</span>
+            <p style="color: #9CA3AF; max-width: 320px; font-size: 0.95rem; line-height: 1.6;">
+              Designed to connect. Bringing branding, events, people strategy and insight together under one name.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/portfolio">Portfolio</a></li>
+              <li><a href="/studio">RUVARI Studio</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="/testimonials">Testimonials</a></li>
+              <li><a href="/blog">Blog &amp; Insights</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Get In Touch</h4>
+            <p style="color: #9CA3AF; font-size: 0.95rem; margin-bottom: 1rem;">
+              Have an idea or a project in mind? Let's build something exceptional together.
+            </p>
+            <a href="/contact" class="btn-cta btn-cta-accent" style="width: fit-content;">
+              Start a Conversation &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; {new Date().getFullYear()} RUVARI · Rahul V Kumar. All rights reserved.</p>
+          <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+            <a href="https://www.instagram.com/the_ruvari?fqnt=cm1zMzg4MTA4NGN5" target="_blank" rel="noopener noreferrer" style="color: #94A3B8;">Instagram</a>
+            <a href="https://www.facebook.com/share/1SGKE76Prk/" target="_blank" rel="noopener noreferrer" style="color: #94A3B8;">Facebook</a>
+            <a href="https://www.linkedin.com/company/the-ruvari-events/" target="_blank" rel="noopener noreferrer" style="color: #94A3B8;">LinkedIn</a>
+            <a href="https://share.google/TgjkSNEsgoXY3yzqH" target="_blank" rel="noopener noreferrer" style="color: #94A3B8;">Google Business</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    )}
+
+    <!-- Interactive script for mobile overlay menu -->
+    <script>
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const overlay = document.getElementById('mobile-overlay');
+
+      if (openBtn && closeBtn && overlay) {
+        const closeMenu = () => {
+          overlay.classList.remove('is-open');
+          overlay.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        };
+
+        openBtn.addEventListener('click', () => {
+          overlay.classList.add('is-open');
+          overlay.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        });
+
+        closeBtn.addEventListener('click', closeMenu);
+        overlay.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeMenu();
+        });
+      }
+    </script>
+  </body>
+</html>

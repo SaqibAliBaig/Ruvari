@@ -1,0 +1,93 @@
+---
+import ExpertiseShowcase, { type ShowcaseCard } from '../../components/ExpertiseShowcase.astro';
+
+const cards: ShowcaseCard[] = [
+  {
+    id: '01',
+    info: 'Identity & Access',
+    title: 'ID Cards',
+    description:
+      'Clean corporate, campus, and event credential layouts designed for instant legibility and cohesive visual branding.',
+    spec: 'CR80 Print · Lanyard Ready',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '02',
+    info: 'Print Identity',
+    title: 'Business Cards',
+    description:
+      'Minimal, tactile visiting cards built around balanced typography, crisp hierarchy, and memorable first impressions.',
+    spec: 'Matte / Textured · Print',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '03',
+    info: 'Recognition & Print',
+    title: 'Certificates',
+    description:
+      'Structured award, workshop, and appreciation certificates balancing formal elegance with modern brand clarity.',
+    spec: 'A4 Landscape · Print & PDF',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '04',
+    info: 'Editorial Print',
+    title: 'Brochures',
+    description:
+      'Multi-fold and booklet layouts crafted to organize complex offerings into clear, scannable brand narratives.',
+    spec: 'Tri-Fold & Booklet · CMYK',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '05',
+    info: 'Visual Campaigns',
+    title: 'Posters',
+    description:
+      'High-contrast keynote, exhibition, and promotional posters engineered to command attention from across the room.',
+    spec: 'A2 / A3 Large Format',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '06',
+    info: 'Live Experiences',
+    title: 'Event Creatives',
+    description:
+      'Cohesive stage backdrops, standees, passes, and digital invites unifying every attendee touchpoint.',
+    spec: 'Stage LED · Spatial Kit',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '07',
+    info: 'Digital Storytelling',
+    title: 'Social Media Kits',
+    description:
+      'Modular campaign templates, carousels, and announcement creatives designed for unmistakable online consistency.',
+    spec: '4:5 & 9:16 · Editable',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '08',
+    info: 'Identity Systems',
+    title: 'Brand Guidelines',
+    description:
+      'Complete visual rulebooks defining logos, color architecture, typography, and real-world brand applications.',
+    spec: 'Brand Book · System',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '09',
+    info: 'Tactile Collateral',
+    title: 'Stickers & Badges',
+    description:
+      'Custom die-cut stickers, event badges, and packaging accents crafted for lasting physical brand recall.',
+    spec: 'Die-Cut Vinyl · Merch',
+    image: '/images/creative-mockup.jpg',
+  },
+];
+---
+
+<ExpertiseShowcase
+  pageTitle="Creative Design"
+  subtitle="Visual identities built for clarity and lasting recall."
+  cards={cards}
+/>

@@ -1,0 +1,486 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PortfolioHeader from '../../components/PortfolioHeader.astro';
+import { expertiseFields } from '../../data/expertise';
+---
+
+<Layout
+  title="My Expertise · Five Ways to Connect | RUVARI"
+  description="Explore Rahul V Kumar's five areas of expertise: Creative Design, Events & Experiences, Business & Analytics, People & HR, and Communication & Leadership."
+  activeNav="My Expertise"
+  hideChrome={true}
+>
+  <div class="expertise-page">
+    <PortfolioHeader active="expertise" />
+
+    <!-- Dedicated Page 02 · MY EXPERTISE -->
+    <section class="section-expertise">
+      <div class="container-wide expertise-container">
+        <div class="expertise-header anim-in" style="--d: 0.04s;">
+          <div class="expertise-title-col">
+            <div class="eyebrow-row">
+              <span class="eyebrow-bar" aria-hidden="true"></span>
+              <span class="eyebrow-label">MY EXPERTISE</span>
+            </div>
+            <h1 class="expertise-headline">Five ways to connect.</h1>
+          </div>
+
+          <p class="expertise-subtitle">
+            Creative work, live experiences, business insight and people strategy —
+            shaped around the same standard of care.
+          </p>
+        </div>
+
+        <!-- Five Distinct Themed Cards Linking to Dedicated Pages -->
+        <div class="expertise-five-grid">
+          {expertiseFields.map((field, idx) => (
+            <a
+              href={`/portfolio/${field.slug}`}
+              class={`exp-card exp-theme-${field.cardTheme} anim-in`}
+              style={`--d: ${(0.08 + idx * 0.06).toFixed(2)}s;`}
+              aria-label={`Explore ${field.title}`}
+            >
+              <span class="exp-sheen" aria-hidden="true"></span>
+
+              <div class="exp-card-top">
+                <span class="exp-num">{field.num}</span>
+                <span class="exp-icon-badge" aria-hidden="true">
+                  {field.icon === 'pen' && (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                      <path d="M2 2l7.586 7.586"></path>
+                      <circle cx="11" cy="11" r="2"></circle>
+                    </svg>
+                  )}
+                  {field.icon === 'mic' && (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                      <line x1="12" y1="19" x2="12" y2="23"></line>
+                      <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                  )}
+                  {field.icon === 'chart' && (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="20" x2="18" y2="10"></line>
+                      <line x1="12" y1="20" x2="12" y2="4"></line>
+                      <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                  )}
+                  {field.icon === 'people' && (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                  )}
+                  {field.icon === 'chat' && (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                  )}
+                </span>
+              </div>
+
+              <div class="exp-card-body">
+                <h2 class="exp-title">{field.title}</h2>
+                <ul class="exp-list">
+                  {field.cardItems.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="exp-card-footer">
+                <span class="exp-explore-label">Explore</span>
+                <span class="exp-arrow-box" aria-hidden="true">
+                  <svg class="exp-arrow-a" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="13 6 19 12 13 18"></polyline>
+                  </svg>
+                  <svg class="exp-arrow-b" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="13 6 19 12 13 18"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .expertise-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 34%);
+    color: var(--color-black);
+  }
+
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .anim-in {
+    animation: fadeUpIn 0.72s var(--ease-expo) var(--d, 0s) both;
+  }
+
+  .eyebrow-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .eyebrow-bar {
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-primary);
+  }
+
+  .eyebrow-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-gray-600);
+  }
+
+  /* =========================================================
+     DEDICATED MY EXPERTISE VIEW
+     ========================================================= */
+  .section-expertise {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: clamp(2rem, 4.2vh, 3.25rem) 0 clamp(2.25rem, 4.5vh, 3.5rem);
+  }
+
+  .expertise-container {
+    width: 100%;
+  }
+
+  .expertise-header {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vh, 3rem);
+  }
+
+  .expertise-headline {
+    font-family: var(--font-heading);
+    font-size: clamp(2.4rem, 4.2vw, 3.7rem);
+    line-height: 1.08;
+    color: var(--color-black);
+    margin: 0;
+  }
+
+  .expertise-subtitle {
+    font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+    line-height: 1.62;
+    color: var(--color-gray-600);
+    max-width: 440px;
+    justify-self: end;
+  }
+
+  /* Five Distinct Cards Grid */
+  .expertise-five-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+  }
+
+  .exp-card {
+    position: relative;
+    border-radius: 26px;
+    padding: 1.85rem 1.5rem 1.7rem;
+    min-height: clamp(355px, 50vh, 420px);
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    overflow: hidden;
+    transition:
+      transform 0.45s var(--ease-expo),
+      box-shadow 0.45s var(--ease-expo),
+      border-color 0.3s ease;
+  }
+
+  .exp-card:hover {
+    transform: translateY(-10px);
+  }
+
+  .exp-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.24) 50%, rgba(255, 255, 255, 0) 70%);
+    transform: translateX(-130%);
+    transition: transform 0.75s var(--ease-expo);
+    pointer-events: none;
+  }
+
+  .exp-card:hover .exp-sheen {
+    transform: translateX(130%);
+  }
+
+  .exp-theme-blue {
+    background: linear-gradient(165deg, #74B4FD 0%, #6DAFFD 100%);
+    color: var(--color-black);
+    border: 1px solid rgba(109, 175, 253, 0.5);
+  }
+  .exp-theme-blue:hover {
+    box-shadow: 0 26px 46px -14px rgba(109, 175, 253, 0.55);
+  }
+  .exp-theme-blue .exp-icon-badge {
+    background: var(--color-navy-deep);
+    color: #FFFFFF;
+  }
+
+  .exp-theme-dark {
+    background: linear-gradient(165deg, #16263B 0%, #0B1524 100%);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .exp-theme-dark:hover {
+    box-shadow: 0 28px 50px -14px rgba(11, 21, 36, 0.54);
+  }
+  .exp-theme-dark .exp-icon-badge {
+    background: var(--color-primary);
+    color: var(--color-navy-deep);
+  }
+  .exp-theme-dark .exp-num {
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .exp-theme-dark .exp-list li {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .exp-theme-dark .exp-sheen {
+    background: linear-gradient(120deg, rgba(109, 175, 253, 0) 30%, rgba(109, 175, 253, 0.14) 50%, rgba(109, 175, 253, 0) 70%);
+  }
+
+  .exp-theme-ice {
+    background: linear-gradient(165deg, #E5F0FE 0%, #DCEBFE 100%);
+    color: var(--color-black);
+    border: 1px solid rgba(109, 175, 253, 0.25);
+  }
+  .exp-theme-ice:hover {
+    box-shadow: 0 24px 44px -14px rgba(109, 175, 253, 0.38);
+  }
+  .exp-theme-ice .exp-icon-badge {
+    background: var(--color-navy-deep);
+    color: #FFFFFF;
+  }
+
+  .exp-theme-white {
+    background: #FFFFFF;
+    color: var(--color-black);
+    border: 1.5px solid #D8E4F3;
+  }
+  .exp-theme-white:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 24px 44px -14px rgba(20, 35, 54, 0.15);
+  }
+  .exp-theme-white .exp-icon-badge {
+    background: var(--color-primary);
+    color: var(--color-navy-deep);
+  }
+
+  .exp-theme-periwinkle {
+    background: linear-gradient(165deg, #C7DFFE 0%, #B8D6FD 100%);
+    color: var(--color-black);
+    border: 1px solid rgba(109, 175, 253, 0.35);
+  }
+  .exp-theme-periwinkle:hover {
+    box-shadow: 0 24px 44px -14px rgba(109, 175, 253, 0.45);
+  }
+  .exp-theme-periwinkle .exp-icon-badge {
+    background: var(--color-navy-deep);
+    color: #FFFFFF;
+  }
+
+  .exp-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+
+  .exp-num {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    opacity: 0.72;
+  }
+
+  .exp-icon-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.42s var(--ease-expo);
+  }
+
+  .exp-card:hover .exp-icon-badge {
+    transform: scale(1.1) rotate(-6deg);
+  }
+
+  .exp-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .exp-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .exp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding-bottom: 1.65rem;
+  }
+
+  .exp-list li {
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.45;
+    opacity: 0.82;
+  }
+
+  .exp-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.05rem;
+    border-top: 1px solid rgba(11, 18, 32, 0.12);
+    font-weight: 700;
+    font-size: 0.94rem;
+  }
+
+  .exp-theme-dark .exp-card-footer {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .exp-arrow-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+  }
+
+  .exp-arrow-a,
+  .exp-arrow-b {
+    transition: transform 0.42s var(--ease-expo);
+  }
+
+  .exp-arrow-b {
+    position: absolute;
+    transform: translateX(-140%);
+  }
+
+  .exp-card:hover .exp-arrow-a {
+    transform: translateX(140%);
+  }
+
+  .exp-card:hover .exp-arrow-b {
+    transform: translateX(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-in {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  @media (max-width: 1220px) {
+    .expertise-five-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .exp-card {
+      min-height: 340px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .section-expertise {
+      align-items: flex-start;
+    }
+    .expertise-header {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .expertise-subtitle {
+      justify-self: start;
+    }
+    .expertise-five-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .section-expertise {
+      padding: 1.65rem 0 2.75rem;
+    }
+    .expertise-header {
+      margin-bottom: 1.5rem;
+    }
+    .expertise-headline {
+      font-size: clamp(2rem, 8.2vw, 2.65rem);
+    }
+    .expertise-subtitle {
+      font-size: 0.94rem;
+    }
+    .expertise-five-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .exp-card {
+      min-height: auto;
+      padding: 1.45rem 1.35rem 1.35rem;
+      border-radius: 22px;
+    }
+    .exp-card:active {
+      transform: scale(0.985);
+    }
+    .exp-card-top {
+      margin-bottom: 1.15rem;
+    }
+    .exp-title {
+      font-size: 1.42rem;
+      margin-bottom: 0.9rem;
+    }
+    .exp-list {
+      gap: 0.42rem;
+      padding-bottom: 1.15rem;
+    }
+  }
+</style>

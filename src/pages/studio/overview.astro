@@ -1,0 +1,755 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="RUVARI Studio · A creative studio for brands, events and people"
+  description="A creative studio for brands, events and people. Where design, events and insight work together to connect brands with people."
+  activeNav="Studio"
+  hideChrome={true}
+>
+  <div class="studio-overview-page">
+    <!-- Minimal Top Bar: Company Logo (Left) + Back Button (Right) -->
+    <header class="so-topbar">
+      <div class="container-wide so-topbar-inner">
+        <a href="/" class="so-brand" aria-label="RUVARI — Home">
+          <img
+            src="/images/ruvari-logo.png"
+            alt="RUVARI — Designed to Connect"
+            width="193"
+            height="71"
+          />
+        </a>
+
+        <a href="/studio" class="so-back-btn" aria-label="Back to RUVARI Studio Home">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Dedicated RUVARI Studio Dark Hero Band -->
+    <section class="studio-dark-band">
+      <div class="container-wide studio-dark-grid">
+        <div class="studio-dark-copy anim-in" style="--d: 0.04s;">
+          <span class="studio-kicker">RUVARI STUDIO</span>
+
+          <h1 class="studio-dark-title">
+            A creative studio for brands,<br />
+            events and people.
+          </h1>
+
+          <div class="studio-dark-actions">
+            <a href="/connect" class="dark-cta-blue">
+              <span class="cta-fill-white" aria-hidden="true"></span>
+              <span>Start a project</span>
+            </a>
+
+            <a href="/studio/expertise" class="dark-cta-link">
+              <span>See our work</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Studio Image Showcase Card + Signature Overlapping Blue Circle -->
+        <div class="studio-visual-wrap anim-in" style="--d: 0.12s;">
+          <div class="studio-image-box">
+            <img
+              src="/images/studio-showcase.jpg"
+              alt="RUVARI Creative Studio Space"
+              class="studio-showcase-img"
+            />
+            <div class="studio-image-overlay">
+              <span class="studio-img-tag">DESIGN · EVENTS · GROWTH</span>
+            </div>
+          </div>
+          <div class="studio-accent-circle" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Crisp White Band: 01 VISION · 02 MISSION · 03 TEAM · 04 WHAT WE DO -->
+    <section class="studio-info-band">
+      <div class="container-wide studio-info-grid anim-in" style="--d: 0.18s;">
+        <!-- 01 VISION -->
+        <div class="s-col s-col-vision">
+          <div class="pillar-card vision-card">
+            <div class="pillar-head">
+              <span class="pillar-num vision-num">01</span>
+              <span class="pillar-label vision-label">VISION</span>
+            </div>
+            <p class="vision-quote">
+              To create a world where meaningful connections inspire communities, empower leaders, and drive lasting growth.
+            </p>
+          </div>
+        </div>
+
+        <!-- 02 MISSION -->
+        <div class="s-col s-col-mission">
+          <div class="pillar-card mission-card">
+            <div class="pillar-head">
+              <span class="pillar-num mission-num">02</span>
+              <span class="pillar-label mission-label">MISSION</span>
+            </div>
+            <p class="mission-text">
+              To design impactful experiences, build authentic influence, and deliver meaningful insights that help people, brands, and communities grow together.
+            </p>
+          </div>
+        </div>
+
+        <!-- 03 TEAM -->
+        <div class="s-col s-col-team">
+          <div class="col-head">
+            <span class="col-num">03</span>
+            <span class="col-label">TEAM</span>
+          </div>
+
+          <div class="team-avatars-row">
+            <div class="team-person">
+              <div class="avatar-circle avatar-founder">
+                <img src="/images/rahul-avatar.png" alt="Rahul V Kumar — Founder" width="360" height="360" />
+              </div>
+              <strong>Rahul V Kumar</strong>
+              <span>Founder</span>
+            </div>
+
+            <div class="team-add-group">
+              <div class="team-add-circles">
+                <span class="avatar-circle avatar-dashed" aria-hidden="true">+</span>
+                <span class="avatar-circle avatar-dashed" aria-hidden="true">+</span>
+              </div>
+              <span class="team-add-label">Add team members</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04 WHAT WE DO -->
+        <div class="s-col s-col-what">
+          <div class="col-head">
+            <span class="col-num">04</span>
+            <span class="col-label">WHAT WE DO</span>
+          </div>
+
+          <ul class="what-list">
+            <li>
+              <a href="/studio/creative-design" class="what-link">
+                <span class="what-dot dot-blue" aria-hidden="true"></span>
+                <span>Creative design</span>
+              </a>
+            </li>
+            <li>
+              <a href="/studio/events-experiences" class="what-link">
+                <span class="what-dot dot-dark" aria-hidden="true"></span>
+                <span>Events &amp; experiences</span>
+              </a>
+            </li>
+            <li>
+              <a href="/studio/business-analytics" class="what-link">
+                <span class="what-dot dot-blue" aria-hidden="true"></span>
+                <span>Business &amp; analytics</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .studio-overview-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    color: var(--color-black);
+  }
+
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .anim-in {
+    animation: fadeUpIn 0.68s var(--ease-expo) var(--d, 0s) both;
+  }
+
+  /* =========================================================
+     MINIMAL TOP BAR (LOGO LEFT + BACK BUTTON RIGHT)
+     ========================================================= */
+  .so-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(229, 236, 245, 0.85);
+  }
+
+  .so-topbar-inner {
+    height: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .so-brand {
+    display: inline-flex;
+    align-items: center;
+    transition: opacity 0.2s ease, transform 0.28s var(--ease-expo);
+  }
+
+  .so-brand img {
+    height: 40px;
+    width: auto;
+    display: block;
+  }
+
+  .so-brand:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+
+  .so-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 40px;
+    padding: 0 1.25rem;
+    border-radius: 9999px;
+    background: #FFFFFF;
+    border: 1.5px solid #E1EAF4;
+    color: var(--color-navy);
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 4px 14px -8px rgba(20, 35, 54, 0.14);
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.28s var(--ease-expo),
+      box-shadow 0.28s ease;
+  }
+
+  .so-back-btn svg {
+    transition: transform 0.28s var(--ease-expo);
+  }
+
+  .so-back-btn:hover {
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+    color: #FFFFFF;
+    transform: translateY(-1.5px);
+    box-shadow: 0 10px 22px -10px rgba(20, 35, 54, 0.34);
+  }
+
+  .so-back-btn:hover svg {
+    transform: translateX(-3px);
+  }
+
+  .so-back-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* =========================================================
+     TOP DARK SHOWCASE BAND
+     ========================================================= */
+  .studio-dark-band {
+    background: #0B1220;
+    color: #FFFFFF;
+    padding: clamp(2.1rem, 5vh, 3.35rem) 0;
+  }
+
+  .studio-dark-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
+  }
+
+  .studio-kicker {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+  }
+
+  .studio-dark-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.1rem, min(3.8vw, 6vh), 3.35rem);
+    line-height: 1.1;
+    color: #FFFFFF;
+    margin-bottom: clamp(1.35rem, 3vh, 2rem);
+    letter-spacing: 0.01em;
+  }
+
+  .studio-dark-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .dark-cta-blue {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 1.8rem;
+    border-radius: 9999px;
+    background: var(--color-primary);
+    color: var(--color-navy-deep);
+    font-weight: 700;
+    font-size: 0.94rem;
+    transition: transform 0.3s var(--ease-expo), box-shadow 0.3s ease;
+  }
+
+  .cta-fill-white {
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: #FFFFFF;
+    transform: translateY(105%);
+    transition: transform 0.4s var(--ease-expo);
+  }
+
+  .dark-cta-blue:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(109, 175, 253, 0.34);
+  }
+
+  .dark-cta-blue:hover .cta-fill-white {
+    transform: translateY(0);
+  }
+
+  .dark-cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    transition: color 0.2s ease;
+  }
+
+  .dark-cta-link svg {
+    transition: transform 0.28s var(--ease-expo);
+  }
+
+  .dark-cta-link:hover {
+    color: var(--color-primary);
+  }
+
+  .dark-cta-link:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Right Studio Image Showcase Box + Overlapping Blue Circle */
+  .studio-visual-wrap {
+    position: relative;
+    padding-left: 22px;
+    padding-bottom: 14px;
+    max-width: 400px;
+    width: 100%;
+    justify-self: end;
+  }
+
+  .studio-image-box {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: #142336;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 20px 42px -16px rgba(0, 0, 0, 0.55);
+  }
+
+  .studio-showcase-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s var(--ease-expo);
+  }
+
+  .studio-image-box:hover .studio-showcase-img {
+    transform: scale(1.05);
+  }
+
+  .studio-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 18, 32, 0.02) 45%, rgba(11, 18, 32, 0.42) 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 0.9rem 1.05rem;
+  }
+
+  .studio-img-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(11, 18, 32, 0.65);
+    backdrop-filter: blur(8px);
+    padding: 0.3rem 0.72rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .studio-accent-circle {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 10px 24px rgba(109, 175, 253, 0.35);
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     BOTTOM WHITE BAND (01 VISION · 02 MISSION · 03 TEAM · 04 WHAT WE DO)
+     ========================================================= */
+  .studio-info-band {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: #FFFFFF;
+    padding: clamp(2rem, 4.5vh, 3.25rem) 0;
+  }
+
+  .studio-info-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 1.08fr 1.15fr 0.88fr;
+    gap: clamp(1.5rem, 2.6vw, 2.35rem);
+    align-items: stretch;
+  }
+
+  .s-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .s-col-team,
+  .s-col-what {
+    padding-top: 0.35rem;
+  }
+
+  /* 01 VISION & 02 MISSION CARDS */
+  .pillar-card {
+    height: 100%;
+    min-height: 196px;
+    border-radius: 20px;
+    padding: 1.5rem 1.55rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .pillar-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .pillar-num {
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+  }
+
+  .pillar-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+
+  .vision-card {
+    background: var(--color-primary);
+    color: var(--color-navy-deep);
+    box-shadow: 0 16px 32px -14px rgba(109, 175, 253, 0.52);
+  }
+
+  .vision-num {
+    color: var(--color-navy-deep);
+  }
+
+  .vision-label {
+    color: rgba(11, 21, 36, 0.72);
+  }
+
+  .vision-quote {
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    line-height: 1.44;
+    color: var(--color-navy-deep);
+  }
+
+  .mission-card {
+    background: #F0F6FF;
+    border: 1px solid #D7E7FD;
+    color: var(--color-navy);
+  }
+
+  .mission-num {
+    color: var(--color-primary-dark);
+  }
+
+  .mission-label {
+    color: var(--color-gray-600);
+  }
+
+  .mission-text {
+    font-size: 0.93rem;
+    line-height: 1.58;
+    font-weight: 500;
+    color: var(--color-navy);
+  }
+
+  /* COLUMN HEADERS (03 TEAM & 04 WHAT WE DO) */
+  .col-head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .col-num {
+    font-family: var(--font-heading);
+    font-size: 0.84rem;
+    color: var(--color-primary-dark);
+    letter-spacing: 0.06em;
+  }
+
+  .col-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--color-gray-600);
+  }
+
+  /* 03 TEAM */
+  .team-avatars-row {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-wrap: wrap;
+  }
+
+  .team-person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .team-person strong {
+    font-size: 0.9rem;
+    color: var(--color-black);
+    margin-top: 0.65rem;
+  }
+
+  .team-person span {
+    font-size: 0.78rem;
+    color: var(--color-gray-600);
+  }
+
+  .avatar-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .avatar-founder {
+    width: 84px;
+    height: 84px;
+    background: linear-gradient(160deg, #EAF4FF 0%, #D3E7FE 100%);
+    border: 2.5px solid #B6D5FC;
+    box-shadow: 0 12px 24px -10px rgba(20, 35, 54, 0.24);
+  }
+
+  .avatar-founder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .team-add-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .team-add-circles {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .avatar-dashed {
+    border: 1.5px dashed #B9C8DC;
+    color: var(--color-gray-600);
+    font-size: 1.3rem;
+    font-weight: 400;
+    background: #FAFBFD;
+  }
+
+  .team-add-label {
+    font-size: 0.78rem;
+    color: var(--color-gray-600);
+  }
+
+  /* 04 WHAT WE DO */
+  .what-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .what-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-black);
+    transition: color 0.22s ease, transform 0.25s var(--ease-expo);
+  }
+
+  .what-link:hover {
+    color: var(--color-primary-dark);
+    transform: translateX(4px);
+  }
+
+  .what-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-blue {
+    background: var(--color-primary);
+  }
+
+  .dot-dark {
+    background: var(--color-black);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-in {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  @media (max-width: 1120px) {
+    .studio-info-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .studio-dark-grid {
+      grid-template-columns: 1fr;
+    }
+    .studio-visual-wrap {
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .so-topbar-inner {
+      height: 66px;
+    }
+    .so-brand img {
+      height: 34px;
+    }
+    .so-back-btn {
+      height: 38px;
+      padding: 0 1rem;
+      font-size: 0.84rem;
+    }
+    .studio-dark-band {
+      padding: 1.85rem 0 2.25rem;
+    }
+    .studio-dark-grid {
+      gap: 1.75rem;
+    }
+    .studio-dark-title {
+      font-size: clamp(1.85rem, 8.2vw, 2.45rem);
+    }
+    .studio-dark-actions {
+      gap: 1rem;
+    }
+    .dark-cta-blue {
+      height: 46px;
+      padding: 0 1.5rem;
+    }
+    .studio-visual-wrap {
+      max-width: 100%;
+      padding-left: 14px;
+      padding-bottom: 12px;
+    }
+    .studio-accent-circle {
+      width: 48px;
+      height: 48px;
+    }
+    .studio-info-band {
+      padding: 1.85rem 0 2.75rem;
+    }
+    .studio-info-grid {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+    }
+    .pillar-card {
+      min-height: auto;
+      padding: 1.35rem 1.3rem;
+      gap: 0.75rem;
+    }
+    .pillar-head {
+      margin-bottom: 0.35rem;
+    }
+    .what-list {
+      gap: 0.65rem;
+    }
+    .what-link {
+      padding: 0.3rem 0;
+    }
+  }
+</style>

@@ -1,0 +1,444 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StudioHeader from '../../components/StudioHeader.astro';
+import { expertiseFields } from '../../data/expertise';
+
+const studioSlugs = new Set([
+  'creative-design',
+  'events-experiences',
+  'business-analytics',
+]);
+
+const studioFields = expertiseFields.filter((f) => studioSlugs.has(f.slug));
+---
+
+<Layout
+  title="Our Expertise · RUVARI Studio"
+  description="Explore RUVARI Studio's three core disciplines: Creative Design, Events & Experiences, and Business & Analytics."
+  activeNav="Studio"
+  hideChrome={true}
+>
+  <div class="studio-exp-page">
+    <StudioHeader active="expertise" />
+
+    <!-- Dedicated Studio Our Expertise View (Matching Portfolio Expertise Layout) -->
+    <section class="section-expertise">
+      <div class="container-wide expertise-container">
+        <div class="expertise-header anim-in" style="--d: 0.04s;">
+          <div class="expertise-title-col">
+            <div class="eyebrow-row">
+              <span class="eyebrow-bar" aria-hidden="true"></span>
+              <span class="eyebrow-label">OUR EXPERTISE</span>
+            </div>
+            <h1 class="expertise-headline">Three ways we connect.</h1>
+          </div>
+
+          <p class="expertise-subtitle">
+            Creative design, live experiences, and business analytics —
+            crafted under one studio standard.
+          </p>
+        </div>
+
+        <!-- Three Distinct Themed Studio Cards -->
+        <div class="studio-three-grid">
+          {studioFields.map((field, idx) => (
+            <a
+              href={`/studio/${field.slug}`}
+              class={`exp-card exp-theme-${field.cardTheme} anim-in`}
+              style={`--d: ${(0.08 + idx * 0.07).toFixed(2)}s;`}
+              aria-label={`Explore ${field.title}`}
+            >
+              <span class="exp-sheen" aria-hidden="true"></span>
+
+              <div class="exp-card-top">
+                <span class="exp-num">{field.num}</span>
+                <span class="exp-icon-badge" aria-hidden="true">
+                  {field.icon === 'pen' && (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                      <path d="M2 2l7.586 7.586"></path>
+                      <circle cx="11" cy="11" r="2"></circle>
+                    </svg>
+                  )}
+                  {field.icon === 'mic' && (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                      <line x1="12" y1="19" x2="12" y2="23"></line>
+                      <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                  )}
+                  {field.icon === 'chart' && (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="20" x2="18" y2="10"></line>
+                      <line x1="12" y1="20" x2="12" y2="4"></line>
+                      <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                  )}
+                </span>
+              </div>
+
+              <div class="exp-card-body">
+                <h2 class="exp-title">{field.title}</h2>
+                <ul class="exp-list">
+                  {field.cardItems.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="exp-card-footer">
+                <span class="exp-explore-label">Explore</span>
+                <span class="exp-arrow-box" aria-hidden="true">
+                  <svg class="exp-arrow-a" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="13 6 19 12 13 18"></polyline>
+                  </svg>
+                  <svg class="exp-arrow-b" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="13 6 19 12 13 18"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .studio-exp-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 34%);
+    color: var(--color-black);
+  }
+
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .anim-in {
+    animation: fadeUpIn 0.72s var(--ease-expo) var(--d, 0s) both;
+  }
+
+  .eyebrow-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .eyebrow-bar {
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-primary);
+  }
+
+  .eyebrow-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-gray-600);
+  }
+
+  .section-expertise {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: clamp(2rem, 4.2vh, 3.25rem) 0 clamp(2.25rem, 4.5vh, 3.5rem);
+  }
+
+  .expertise-container {
+    width: 100%;
+  }
+
+  .expertise-header {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vh, 3rem);
+  }
+
+  .expertise-headline {
+    font-family: var(--font-heading);
+    font-size: clamp(2.4rem, 4.2vw, 3.7rem);
+    line-height: 1.08;
+    color: var(--color-black);
+    margin: 0;
+  }
+
+  .expertise-subtitle {
+    font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+    line-height: 1.62;
+    color: var(--color-gray-600);
+    max-width: 440px;
+    justify-self: end;
+  }
+
+  /* 3-Column Studio Grid */
+  .studio-three-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .exp-card {
+    position: relative;
+    border-radius: 26px;
+    padding: 2.15rem 2rem 1.85rem;
+    min-height: clamp(360px, 50vh, 430px);
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    overflow: hidden;
+    transition:
+      transform 0.45s var(--ease-expo),
+      box-shadow 0.45s var(--ease-expo),
+      border-color 0.3s ease;
+  }
+
+  .exp-card:hover {
+    transform: translateY(-10px);
+  }
+
+  .exp-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.24) 50%, rgba(255, 255, 255, 0) 70%);
+    transform: translateX(-130%);
+    transition: transform 0.75s var(--ease-expo);
+    pointer-events: none;
+  }
+
+  .exp-card:hover .exp-sheen {
+    transform: translateX(130%);
+  }
+
+  .exp-theme-blue {
+    background: linear-gradient(165deg, #74B4FD 0%, #6DAFFD 100%);
+    color: var(--color-black);
+    border: 1px solid rgba(109, 175, 253, 0.5);
+  }
+  .exp-theme-blue:hover {
+    box-shadow: 0 26px 46px -14px rgba(109, 175, 253, 0.55);
+  }
+  .exp-theme-blue .exp-icon-badge {
+    background: var(--color-navy-deep);
+    color: #FFFFFF;
+  }
+
+  .exp-theme-dark {
+    background: linear-gradient(165deg, #16263B 0%, #0B1524 100%);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .exp-theme-dark:hover {
+    box-shadow: 0 28px 50px -14px rgba(11, 21, 36, 0.54);
+  }
+  .exp-theme-dark .exp-icon-badge {
+    background: var(--color-primary);
+    color: var(--color-navy-deep);
+  }
+  .exp-theme-dark .exp-num {
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .exp-theme-dark .exp-list li {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .exp-theme-dark .exp-sheen {
+    background: linear-gradient(120deg, rgba(109, 175, 253, 0) 30%, rgba(109, 175, 253, 0.14) 50%, rgba(109, 175, 253, 0) 70%);
+  }
+
+  .exp-theme-ice {
+    background: linear-gradient(165deg, #E5F0FE 0%, #DCEBFE 100%);
+    color: var(--color-black);
+    border: 1px solid rgba(109, 175, 253, 0.25);
+  }
+  .exp-theme-ice:hover {
+    box-shadow: 0 24px 44px -14px rgba(109, 175, 253, 0.38);
+  }
+  .exp-theme-ice .exp-icon-badge {
+    background: var(--color-navy-deep);
+    color: #FFFFFF;
+  }
+
+  .exp-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2.25rem;
+  }
+
+  .exp-num {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    opacity: 0.72;
+  }
+
+  .exp-icon-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.42s var(--ease-expo);
+  }
+
+  .exp-card:hover .exp-icon-badge {
+    transform: scale(1.1) rotate(-6deg);
+  }
+
+  .exp-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .exp-title {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .exp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: auto;
+    padding-bottom: 1.85rem;
+  }
+
+  .exp-list li {
+    font-size: 0.96rem;
+    font-weight: 500;
+    line-height: 1.45;
+    opacity: 0.85;
+  }
+
+  .exp-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.15rem;
+    border-top: 1px solid rgba(11, 18, 32, 0.12);
+    font-weight: 700;
+    font-size: 0.96rem;
+  }
+
+  .exp-theme-dark .exp-card-footer {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .exp-arrow-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+  }
+
+  .exp-arrow-a,
+  .exp-arrow-b {
+    transition: transform 0.42s var(--ease-expo);
+  }
+
+  .exp-arrow-b {
+    position: absolute;
+    transform: translateX(-140%);
+  }
+
+  .exp-card:hover .exp-arrow-a {
+    transform: translateX(140%);
+  }
+
+  .exp-card:hover .exp-arrow-b {
+    transform: translateX(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-in {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .section-expertise {
+      align-items: flex-start;
+    }
+    .expertise-header {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .expertise-subtitle {
+      justify-self: start;
+    }
+    .studio-three-grid {
+      grid-template-columns: 1fr;
+    }
+    .exp-card {
+      min-height: 280px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .section-expertise {
+      padding: 1.65rem 0 2.75rem;
+    }
+    .expertise-header {
+      margin-bottom: 1.5rem;
+    }
+    .expertise-headline {
+      font-size: clamp(2rem, 8.2vw, 2.65rem);
+    }
+    .expertise-subtitle {
+      font-size: 0.94rem;
+    }
+    .studio-three-grid {
+      gap: 1rem;
+    }
+    .exp-card {
+      min-height: auto;
+      padding: 1.45rem 1.35rem 1.35rem;
+      border-radius: 22px;
+    }
+    .exp-card:active {
+      transform: scale(0.985);
+    }
+    .exp-card-top {
+      margin-bottom: 1.15rem;
+    }
+    .exp-title {
+      font-size: 1.48rem;
+      margin-bottom: 0.9rem;
+    }
+    .exp-list {
+      gap: 0.45rem;
+      padding-bottom: 1.15rem;
+    }
+  }
+</style>

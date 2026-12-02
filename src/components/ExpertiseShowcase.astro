@@ -1,0 +1,914 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+export interface ShowcaseCard {
+  id: string;
+  info: string;
+  title: string;
+  description: string;
+  spec: string;
+  image: string;
+}
+
+interface Props {
+  pageTitle: string;
+  subtitle: string;
+  cards: ShowcaseCard[];
+  backHref?: string;
+}
+
+const { pageTitle, subtitle, cards, backHref = '/portfolio/expertise' } = Astro.props;
+const totalStr = String(cards.length).padStart(2, '0');
+---
+
+<Layout
+  title={`${pageTitle} | RUVARI`}
+  description={subtitle}
+  activeNav="My Expertise"
+  hideChrome={true}
+>
+  <div class="cd-page">
+    <!-- Minimal Balanced Top Bar: Company Logo (Left) + Clean Back Button (Right) -->
+    <div class="cd-topbar">
+      <div class="container-wide cd-topbar-inner">
+        <a href="/" class="cd-brand" aria-label="RUVARI — Home">
+          <img
+            src="/images/ruvari-logo.png"
+            alt="RUVARI — Designed to Connect"
+            width="193"
+            height="71"
+          />
+        </a>
+
+        <a href={backHref} class="cd-back-btn" aria-label="Back to Expertise">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Centered Main Content -->
+    <div class="cd-main">
+      <!-- Centered Editorial Header -->
+      <header class="cd-header anim-in" style="--d: 0.04s;">
+        <h1 class="cd-title">{pageTitle}</h1>
+        <p class="cd-subtitle">{subtitle}</p>
+      </header>
+
+      <!-- Layered 5-Card Infinite Coverflow Stage -->
+      <section
+        class="cd-stage-section anim-in"
+        style="--d: 0.14s;"
+        aria-label={`${pageTitle} Infinite Showcase`}
+      >
+        <div class="coverflow-stage" id="coverflow-stage">
+          {cards.map((card, idx) => (
+            <article
+              class="cf-card"
+              data-index={idx}
+              data-pos={idx === 0 ? '0' : idx === 1 ? '1' : idx === 2 ? '2' : idx === cards.length - 1 ? '-1' : idx === cards.length - 2 ? '-2' : 'hidden'}
+              data-id={card.id}
+              data-info={card.info}
+              data-title={card.title}
+              data-desc={card.description}
+              data-spec={card.spec}
+              data-img={card.image}
+              tabindex={idx === 0 ? '0' : '-1'}
+              role="button"
+              aria-label={`${card.title} — ${card.info}`}
+            >
+              <div class="cf-media">
+                <img
+                  src={card.image}
+                  alt={`${card.title} mockup`}
+                  loading="eager"
+                  draggable="false"
+                />
+                <span class="cf-num">{card.id}</span>
+              </div>
+
+              <div class="cf-body">
+                <div class="cf-meta-top">
+                  <span class="cf-info">{card.info}</span>
+                  <span class="cf-spec">{card.spec}</span>
+                </div>
+                <h2 class="cf-title">{card.title}</h2>
+                <p class="cf-desc">{card.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Centered Circular Prev / Next Arrow Controls -->
+        <div class="cf-controls">
+          <button type="button" class="cf-nav-btn" id="cf-prev" aria-label="Previous item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+
+          <span class="cf-counter" id="cf-counter" aria-live="polite">01 / {totalStr}</span>
+
+          <button type="button" class="cf-nav-btn" id="cf-next" aria-label="Next item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Lightbox Modal on Clicking Active Center Card -->
+    <div class="preview-modal" id="preview-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="preview-backdrop" id="preview-backdrop"></div>
+      <div class="preview-dialog">
+        <button type="button" class="preview-close" id="preview-close" aria-label="Close preview">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="preview-image-wrap">
+          <img id="modal-img" src="/images/creative-mockup.jpg" alt="" />
+        </div>
+
+        <div class="preview-meta">
+          <div class="preview-meta-top">
+            <span class="cf-info" id="modal-info"></span>
+            <span class="preview-spec" id="modal-spec"></span>
+          </div>
+          <h3 id="modal-title"></h3>
+          <p id="modal-desc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .cd-page {
+    position: relative;
+    min-height: 100vh;
+    background: #FFFFFF;
+    color: var(--color-black);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .anim-in {
+    animation: fadeUpIn 0.68s var(--ease-expo) var(--d, 0s) both;
+  }
+
+  /* =========================================================
+     MINIMAL BALANCED TOP BAR (LOGO LEFT + BACK BUTTON RIGHT)
+     ========================================================= */
+  .cd-topbar {
+    width: 100%;
+    flex-shrink: 0;
+    z-index: 40;
+  }
+
+  .cd-topbar-inner {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .cd-brand {
+    display: inline-flex;
+    align-items: center;
+    transition: opacity 0.2s ease, transform 0.28s var(--ease-expo);
+  }
+
+  .cd-brand img {
+    height: 40px;
+    width: auto;
+    display: block;
+  }
+
+  .cd-brand:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+
+  .cd-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 40px;
+    padding: 0 1.2rem;
+    border-radius: 9999px;
+    background: #FFFFFF;
+    border: 1.5px solid #E1EAF4;
+    color: var(--color-navy);
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 4px 14px -8px rgba(20, 35, 54, 0.14);
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.28s var(--ease-expo),
+      box-shadow 0.28s ease;
+  }
+
+  .cd-back-btn svg {
+    transition: transform 0.28s var(--ease-expo);
+  }
+
+  .cd-back-btn:hover {
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+    color: #FFFFFF;
+    transform: translateY(-1.5px);
+    box-shadow: 0 10px 22px -10px rgba(20, 35, 54, 0.34);
+  }
+
+  .cd-back-btn:hover svg {
+    transform: translateX(-3px);
+  }
+
+  .cd-back-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* =========================================================
+     CENTERED MAIN STAGE
+     ========================================================= */
+  .cd-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.25rem clamp(1.75rem, 4vh, 2.75rem);
+  }
+
+  .cd-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto clamp(1.35rem, 3vh, 2.25rem);
+  }
+
+  .cd-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+    line-height: 1.06;
+    color: var(--color-black);
+    margin-bottom: 0.55rem;
+    letter-spacing: 0.01em;
+  }
+
+  .cd-subtitle {
+    font-size: clamp(0.98rem, 1.3vw, 1.15rem);
+    font-weight: 400;
+    color: var(--color-gray-600);
+    line-height: 1.5;
+  }
+
+  /* =========================================================
+     LAYERED 5-CARD INFINITE COVERFLOW STAGE
+     ========================================================= */
+  .cd-stage-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .coverflow-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1320px;
+    height: clamp(400px, 55vh, 485px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+    touch-action: pan-y;
+  }
+
+  .cf-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(290px, 27vw, 380px);
+    height: clamp(365px, 50vh, 445px);
+    border-radius: 24px;
+    background: #FFFFFF;
+    border: 1.5px solid #E2ECF7;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    outline: none;
+    will-change: transform, opacity;
+    transition:
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.55s ease,
+      box-shadow 0.55s ease,
+      border-color 0.35s ease,
+      filter 0.55s ease;
+  }
+
+  .cf-card[data-pos='0'] {
+    z-index: 30;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    border-color: rgba(109, 175, 253, 0.45);
+    box-shadow: 0 28px 60px -18px rgba(14, 28, 48, 0.32);
+    filter: brightness(1);
+  }
+
+  .cf-card[data-pos='0']:hover {
+    transform: translate(-50%, calc(-50% - 4px)) scale(1.015);
+    border-color: var(--color-primary);
+    box-shadow: 0 34px 68px -18px rgba(14, 28, 48, 0.38);
+  }
+
+  .cf-card[data-pos='-1'] {
+    z-index: 20;
+    opacity: 0.94;
+    transform: translate(calc(-50% - 74%), -50%) scale(0.85);
+    box-shadow: 0 20px 42px -18px rgba(14, 28, 48, 0.24);
+    filter: brightness(0.95);
+  }
+
+  .cf-card[data-pos='1'] {
+    z-index: 20;
+    opacity: 0.94;
+    transform: translate(calc(-50% + 74%), -50%) scale(0.85);
+    box-shadow: 0 20px 42px -18px rgba(14, 28, 48, 0.24);
+    filter: brightness(0.95);
+  }
+
+  .cf-card[data-pos='-1']:hover,
+  .cf-card[data-pos='1']:hover {
+    opacity: 1;
+    filter: brightness(1);
+  }
+
+  .cf-card[data-pos='-2'] {
+    z-index: 10;
+    opacity: 0.62;
+    transform: translate(calc(-50% - 134%), -50%) scale(0.71);
+    box-shadow: 0 14px 32px -18px rgba(14, 28, 48, 0.18);
+    filter: brightness(0.88);
+  }
+
+  .cf-card[data-pos='2'] {
+    z-index: 10;
+    opacity: 0.62;
+    transform: translate(calc(-50% + 134%), -50%) scale(0.71);
+    box-shadow: 0 14px 32px -18px rgba(14, 28, 48, 0.18);
+    filter: brightness(0.88);
+  }
+
+  .cf-card[data-pos='-2']:hover,
+  .cf-card[data-pos='2']:hover {
+    opacity: 0.85;
+  }
+
+  .cf-card[data-pos='hidden-left'] {
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(calc(-50% - 172%), -50%) scale(0.58);
+  }
+
+  .cf-card[data-pos='hidden-right'],
+  .cf-card[data-pos='hidden'] {
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(calc(-50% + 172%), -50%) scale(0.58);
+  }
+
+  /* Card Visual + Details */
+  .cf-media {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 55%;
+    overflow: hidden;
+    background: #0A2599;
+  }
+
+  .cf-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.65s var(--ease-expo);
+  }
+
+  .cf-card[data-pos='0']:hover .cf-media img {
+    transform: scale(1.05);
+  }
+
+  .cf-num {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 0.22rem 0.62rem;
+    border-radius: 9999px;
+    background: rgba(11, 21, 36, 0.68);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+
+  .cf-body {
+    padding: 1.15rem 1.35rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    background: #FFFFFF;
+  }
+
+  .cf-meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .cf-info {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--color-primary-dark);
+    background: #EFF6FF;
+    padding: 0.24rem 0.62rem;
+    border-radius: 9999px;
+  }
+
+  .cf-spec {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-gray-400);
+  }
+
+  .cf-title {
+    font-family: var(--font-heading);
+    font-size: 1.44rem;
+    line-height: 1.18;
+    color: var(--color-black);
+    margin-top: 0.15rem;
+  }
+
+  .cf-desc {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--color-gray-600);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* =========================================================
+     CENTERED CIRCULAR PREV / NEXT CONTROLS
+     ========================================================= */
+  .cf-controls {
+    margin-top: clamp(1rem, 2.2vh, 1.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .cf-nav-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid #CBD7E6;
+    background: #FFFFFF;
+    color: var(--color-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background-color 0.26s var(--ease-expo),
+      border-color 0.26s ease,
+      color 0.26s ease,
+      transform 0.26s var(--ease-expo),
+      box-shadow 0.26s ease;
+  }
+
+  .cf-nav-btn:hover {
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -8px rgba(20, 35, 54, 0.32);
+  }
+
+  .cf-nav-btn:active {
+    transform: scale(0.94);
+  }
+
+  .cf-counter {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    color: var(--color-gray-600);
+    min-width: 58px;
+    text-align: center;
+  }
+
+  /* =========================================================
+     LIGHTBOX PREVIEW MODAL
+     ========================================================= */
+  .preview-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+
+  .preview-modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .preview-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 21, 36, 0.72);
+    backdrop-filter: blur(8px);
+  }
+
+  .preview-dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 660px;
+    background: #FFFFFF;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 32px 72px -18px rgba(11, 21, 36, 0.45);
+    transform: translateY(16px) scale(0.97);
+    transition: transform 0.36s var(--ease-expo);
+  }
+
+  .preview-modal.is-open .preview-dialog {
+    transform: translateY(0) scale(1);
+  }
+
+  .preview-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(11, 21, 36, 0.72);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.25s var(--ease-expo);
+  }
+
+  .preview-close:hover {
+    background: var(--color-primary);
+    color: var(--color-navy-deep);
+    transform: rotate(90deg);
+  }
+
+  .preview-image-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #0A2599;
+    overflow: hidden;
+  }
+
+  .preview-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .preview-meta {
+    padding: 1.65rem 2rem 1.95rem;
+  }
+
+  .preview-meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .preview-spec {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-gray-400);
+  }
+
+  .preview-meta h3 {
+    font-family: var(--font-heading);
+    font-size: 1.85rem;
+    color: var(--color-black);
+    margin-bottom: 0.5rem;
+  }
+
+  .preview-meta p {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--color-gray-600);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-in {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .cf-card {
+      transition-duration: 0.15s;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .cf-card[data-pos='-1'] {
+      transform: translate(calc(-50% - 58%), -50%) scale(0.84);
+    }
+    .cf-card[data-pos='1'] {
+      transform: translate(calc(-50% + 58%), -50%) scale(0.84);
+    }
+    .cf-card[data-pos='-2'],
+    .cf-card[data-pos='2'] {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .cd-topbar-inner {
+      height: 66px;
+    }
+    .cd-brand img {
+      height: 34px;
+    }
+    .cd-back-btn {
+      height: 38px;
+      padding: 0 1rem;
+      font-size: 0.84rem;
+    }
+    .cd-main {
+      padding: 0.5rem 0.75rem 2rem;
+    }
+    .cd-header {
+      padding: 0 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+    .cd-title {
+      font-size: clamp(1.9rem, 8.2vw, 2.5rem);
+    }
+    .cd-subtitle {
+      font-size: 0.92rem;
+    }
+    .coverflow-stage {
+      height: 405px;
+    }
+    .cf-card {
+      width: min(300px, 84vw);
+      height: 384px;
+      border-radius: 22px;
+    }
+    .cf-body {
+      padding: 1rem 1.1rem 1.15rem;
+    }
+    .cf-title {
+      font-size: 1.28rem;
+    }
+    .cf-nav-btn {
+      width: 46px;
+      height: 46px;
+    }
+    .preview-modal {
+      padding: 0.85rem;
+    }
+    .preview-dialog {
+      max-height: 90dvh;
+      overflow-y: auto;
+      border-radius: 20px;
+    }
+    .preview-meta {
+      padding: 1.25rem 1.2rem 1.45rem;
+    }
+    .preview-meta h3 {
+      font-size: 1.45rem;
+    }
+    .preview-meta p {
+      font-size: 0.92rem;
+    }
+  }
+</style>
+
+<script>
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.cf-card'));
+  const stage = document.getElementById('coverflow-stage');
+  const prevBtn = document.getElementById('cf-prev');
+  const nextBtn = document.getElementById('cf-next');
+  const counterEl = document.getElementById('cf-counter');
+
+  const modal = document.getElementById('preview-modal');
+  const backdrop = document.getElementById('preview-backdrop');
+  const closeBtn = document.getElementById('preview-close');
+  const modalImg = document.getElementById('modal-img') as HTMLImageElement | null;
+  const modalInfo = document.getElementById('modal-info');
+  const modalSpec = document.getElementById('modal-spec');
+  const modalTitle = document.getElementById('modal-title');
+  const modalDesc = document.getElementById('modal-desc');
+
+  const total = cards.length;
+  let activeIndex = 0;
+  let autoTimer: number | null = null;
+  let isPaused = false;
+  let isModalOpen = false;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderCoverflow() {
+    cards.forEach((card, i) => {
+      let diff = (i - activeIndex + total) % total;
+      if (diff > total / 2) diff -= total;
+
+      let pos = 'hidden-right';
+      if (diff === 0) pos = '0';
+      else if (diff === -1) pos = '-1';
+      else if (diff === 1) pos = '1';
+      else if (diff === -2) pos = '-2';
+      else if (diff === 2) pos = '2';
+      else if (diff < -2) pos = 'hidden-left';
+      else pos = 'hidden-right';
+
+      card.setAttribute('data-pos', pos);
+      card.tabIndex = diff === 0 ? 0 : -1;
+    });
+
+    if (counterEl) {
+      const num = String(activeIndex + 1).padStart(2, '0');
+      const tot = String(total).padStart(2, '0');
+      counterEl.textContent = `${num} / ${tot}`;
+    }
+  }
+
+  function step(delta: number) {
+    activeIndex = (activeIndex + delta + total) % total;
+    renderCoverflow();
+  }
+
+  function goTo(index: number) {
+    activeIndex = ((index % total) + total) % total;
+    renderCoverflow();
+  }
+
+  function startAuto() {
+    if (prefersReduced || autoTimer !== null) return;
+    autoTimer = window.setInterval(() => {
+      if (!isPaused && !isModalOpen) {
+        step(1);
+      }
+    }, 3200);
+  }
+
+  function resetAuto() {
+    if (autoTimer !== null) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+    startAuto();
+  }
+
+  function openPreview(card: HTMLElement) {
+    if (!modal || !modalImg || !modalInfo || !modalSpec || !modalTitle || !modalDesc) return;
+    modalImg.src = card.dataset.img || '/images/creative-mockup.jpg';
+    modalImg.alt = `${card.dataset.title || 'Showcase'} mockup`;
+    modalInfo.textContent = card.dataset.info || '';
+    modalSpec.textContent = card.dataset.spec || '';
+    modalTitle.textContent = card.dataset.title || '';
+    modalDesc.textContent = card.dataset.desc || '';
+    isModalOpen = true;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePreview() {
+    if (!modal) return;
+    isModalOpen = false;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => {
+      if (idx === activeIndex) {
+        openPreview(card);
+      } else {
+        goTo(idx);
+        resetAuto();
+      }
+    });
+
+    card.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openPreview(card);
+      }
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    step(-1);
+    resetAuto();
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    step(1);
+    resetAuto();
+  });
+
+  const pauseArea = stage?.parentElement;
+  pauseArea?.addEventListener('mouseenter', () => {
+    isPaused = true;
+  });
+  pauseArea?.addEventListener('mouseleave', () => {
+    isPaused = false;
+  });
+
+  let pointerStartX: number | null = null;
+  stage?.addEventListener('pointerdown', (e: PointerEvent) => {
+    pointerStartX = e.clientX;
+  });
+  stage?.addEventListener('pointerup', (e: PointerEvent) => {
+    if (pointerStartX === null) return;
+    const dx = e.clientX - pointerStartX;
+    pointerStartX = null;
+    if (Math.abs(dx) > 45) {
+      step(dx < 0 ? 1 : -1);
+      resetAuto();
+    }
+  });
+
+  window.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (isModalOpen) {
+      if (e.key === 'Escape') closePreview();
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      step(1);
+      resetAuto();
+    } else if (e.key === 'ArrowLeft') {
+      step(-1);
+      resetAuto();
+    }
+  });
+
+  backdrop?.addEventListener('click', closePreview);
+  closeBtn?.addEventListener('click', closePreview);
+
+  renderCoverflow();
+  startAuto();
+</script>

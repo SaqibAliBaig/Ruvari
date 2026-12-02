@@ -1,0 +1,643 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PortfolioHeader from '../components/PortfolioHeader.astro';
+---
+
+<Layout
+  title="About · Portfolio | RUVARI"
+  description="Design, people and data — one point of view. Learn about Rahul V Kumar's background, education, and professional journey."
+  activeNav="Portfolio"
+  hideChrome={true}
+>
+  <div class="portfolio-page">
+    <PortfolioHeader active="about" />
+
+    <!-- Dedicated About Page -->
+    <section class="section-about">
+      <!-- Subtle left chevron watermark echoing the homepage -->
+      <svg class="about-bg-chevron" viewBox="0 0 420 420" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pChev" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#F2F6FC" />
+            <stop offset="100%" stop-color="#FFFFFF" />
+          </linearGradient>
+        </defs>
+        <polygon points="0,30 190,210 0,390" fill="url(#pChev)" />
+        <polygon points="90,0 310,210 90,420 0,420 215,210 0,0" fill="url(#pChev)" opacity="0.7" />
+      </svg>
+
+      <div class="container-wide about-container">
+        <div class="about-grid">
+          <!-- Left Layered Founder Portrait Card -->
+          <div class="founder-visual anim-in" style="--d: 0.05s;">
+            <div class="founder-card-back" aria-hidden="true"></div>
+            <div class="founder-card-front">
+              <div class="founder-card-glow" aria-hidden="true"></div>
+              <img
+                src="/images/rahul-hero.png"
+                alt="Rahul V Kumar — Founder of RUVARI"
+                class="founder-portrait-img"
+                width="576"
+                height="1024"
+              />
+              <div class="founder-badge">
+                <span class="badge-pulse" aria-hidden="true"></span>
+                <span>FOUNDER</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Editorial Story + Dual Education Cards -->
+          <div class="about-content">
+            <div class="eyebrow-row anim-in" style="--d: 0.08s;">
+              <span class="eyebrow-bar" aria-hidden="true"></span>
+              <span class="eyebrow-label">ABOUT</span>
+            </div>
+
+            <h1 class="about-headline anim-in" style="--d: 0.14s;">
+              Design, people and data —<br />
+              <span class="headline-accent">one point of view.</span>
+            </h1>
+
+            <p class="about-lead anim-in" style="--d: 0.2s;">
+              I’m Rahul V Kumar. I began in technology, grew into business and people strategy,
+              and kept designing throughout. RUVARI is where those worlds meet.
+            </p>
+
+            <!-- Dual-Tone Education Cards (Ice Blue BCA + Deep Navy MBA) -->
+            <div class="edu-cards-row anim-in" style="--d: 0.26s;">
+              <div class="edu-card edu-card-light">
+                <span class="edu-eyebrow">EDUCATION</span>
+                <div class="edu-main">
+                  <span class="edu-degree">BCA</span>
+                  <span class="edu-detail">Bachelor of Computer Applications</span>
+                </div>
+              </div>
+
+              <div class="edu-card edu-card-dark">
+                <span class="edu-eyebrow">EDUCATION</span>
+                <div class="edu-main">
+                  <span class="edu-degree">MBA</span>
+                  <span class="edu-detail">Business Analytics &amp; HR</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             PROFESSIONAL JOURNEY (Clean 3-Stage Connected Flow)
+             Education -> Ruvari -> Talent Acquisition
+             ========================================================= -->
+        <div class="journey-wrapper anim-in" style="--d: 0.34s;">
+          <div class="journey-head">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span class="eyebrow-label">PROFESSIONAL JOURNEY</span>
+          </div>
+
+          <div class="journey-flow" role="list">
+            <!-- Stage 1: Education -->
+            <article class="j-card" role="listitem" tabindex="0">
+              <span class="j-icon-tile" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+                </svg>
+              </span>
+              <div class="j-card-body">
+                <h3 class="j-title">Education</h3>
+                <p class="j-meta">BCA → MBA</p>
+              </div>
+            </article>
+
+            <!-- Flow Connector 1 -->
+            <div class="j-connector" aria-hidden="true">
+              <span class="j-connector-line"></span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 6 15 12 9 18"></polyline>
+              </svg>
+            </div>
+
+            <!-- Stage 2: Ruvari -->
+            <article class="j-card" role="listitem" tabindex="0">
+              <span class="j-icon-tile" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </span>
+              <div class="j-card-body">
+                <h3 class="j-title">Ruvari</h3>
+                <p class="j-meta">Founder <span class="j-sep">|</span> 2020</p>
+              </div>
+            </article>
+
+            <!-- Flow Connector 2 -->
+            <div class="j-connector" aria-hidden="true">
+              <span class="j-connector-line"></span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 6 15 12 9 18"></polyline>
+              </svg>
+            </div>
+
+            <!-- Stage 3: Talent Acquisition -->
+            <article class="j-card" role="listitem" tabindex="0">
+              <span class="j-icon-tile" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </span>
+              <div class="j-card-body">
+                <h3 class="j-title">Talent Acquisition</h3>
+                <p class="j-meta">IT Recruiter <span class="j-sep">|</span> 2025</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .portfolio-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    color: var(--color-black);
+  }
+
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .anim-in {
+    animation: fadeUpIn 0.7s var(--ease-expo) var(--d, 0s) both;
+  }
+
+  .eyebrow-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .eyebrow-bar {
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-primary);
+  }
+
+  .eyebrow-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-gray-600);
+  }
+
+  /* =========================================================
+     DEDICATED ABOUT VIEW
+     ========================================================= */
+  .section-about {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: clamp(1.35rem, 2.8vh, 2.25rem) 0 clamp(1.75rem, 3.2vh, 2.75rem);
+  }
+
+  .about-bg-chevron {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 440px;
+    height: 440px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.85;
+  }
+
+  .about-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(250px, 330px) 1fr;
+    gap: clamp(2.25rem, 5vw, 4.75rem);
+    align-items: center;
+  }
+
+  /* Layered Founder Portrait Card */
+  .founder-visual {
+    position: relative;
+    width: 100%;
+    max-width: 330px;
+    aspect-ratio: 0.96;
+    padding: 0 16px 16px 0;
+  }
+
+  .founder-card-back {
+    position: absolute;
+    inset: 18px 0 0 18px;
+    background: var(--color-primary);
+    border-radius: 26px;
+    transition: transform 0.5s var(--ease-expo);
+  }
+
+  .founder-visual:hover .founder-card-back {
+    transform: translate(6px, 6px);
+  }
+
+  .founder-card-front {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 26px;
+    background: linear-gradient(155deg, #EAF3FF 0%, #DCEBFE 62%, #CEE3FD 100%);
+    overflow: hidden;
+    box-shadow: 0 20px 44px -18px rgba(20, 35, 54, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
+
+  .founder-card-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 64%);
+    pointer-events: none;
+  }
+
+  .founder-portrait-img {
+    position: absolute;
+    left: 50%;
+    top: 4%;
+    width: 104%;
+    height: auto;
+    transform: translateX(-50%);
+    display: block;
+    filter: drop-shadow(0 12px 22px rgba(20, 35, 54, 0.15));
+    transition: transform 0.65s var(--ease-expo);
+  }
+
+  .founder-visual:hover .founder-portrait-img {
+    transform: translateX(-50%) scale(1.035);
+  }
+
+  .founder-badge {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    min-width: 70%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.62rem 1.45rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    color: var(--color-navy);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    box-shadow: 0 12px 28px rgba(20, 35, 54, 0.13);
+    border: 1px solid rgba(109, 175, 253, 0.28);
+  }
+
+  .badge-pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(109, 175, 253, 0.28);
+  }
+
+  /* Right Editorial Story */
+  .about-headline {
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 4vw, 3.45rem);
+    line-height: 1.09;
+    color: var(--color-black);
+    margin-bottom: 0.95rem;
+    letter-spacing: 0.01em;
+  }
+
+  .headline-accent {
+    color: var(--color-navy);
+  }
+
+  .about-lead {
+    font-size: clamp(0.96rem, 1.22vw, 1.12rem);
+    line-height: 1.65;
+    color: var(--color-gray-600);
+    max-width: 580px;
+    margin-bottom: 1.65rem;
+  }
+
+  /* Dual Education Cards */
+  .edu-cards-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.1rem;
+  }
+
+  .edu-card {
+    border-radius: 18px;
+    padding: 1.3rem 1.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    transition: transform 0.35s var(--ease-expo), box-shadow 0.35s var(--ease-expo);
+  }
+
+  .edu-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .edu-card-light {
+    background: var(--color-ice);
+    color: var(--color-black);
+    border: 1px solid rgba(109, 175, 253, 0.24);
+  }
+
+  .edu-card-light:hover {
+    box-shadow: 0 18px 34px -14px rgba(109, 175, 253, 0.36);
+  }
+
+  .edu-card-dark {
+    background: var(--color-navy);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .edu-card-dark:hover {
+    box-shadow: 0 20px 36px -14px rgba(20, 35, 54, 0.44);
+  }
+
+  .edu-eyebrow {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-primary-dark);
+  }
+
+  .edu-card-dark .edu-eyebrow {
+    color: var(--color-primary);
+  }
+
+  .edu-main {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .edu-degree {
+    font-family: var(--font-heading);
+    font-size: clamp(1.7rem, 2.2vw, 2.1rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .edu-detail {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-gray-800);
+    line-height: 1.4;
+  }
+
+  .edu-card-dark .edu-detail {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* =========================================================
+     PROFESSIONAL JOURNEY · CLEAN 3-STAGE CONNECTED FLOW
+     ========================================================= */
+  .journey-wrapper {
+    margin-top: clamp(1.75rem, 3.8vh, 2.6rem);
+    padding-top: clamp(1.35rem, 2.6vh, 1.9rem);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .journey-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .journey-flow {
+    display: grid;
+    grid-template-columns: 1fr 44px 1fr 44px 1fr;
+    align-items: stretch;
+  }
+
+  /* Directional Flow Connectors Between Stages */
+  .j-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: #93B5E1;
+  }
+
+  .j-connector-line {
+    position: absolute;
+    left: 4px;
+    right: 8px;
+    height: 1.5px;
+    background: linear-gradient(90deg, #D5E2F2 0%, var(--color-primary) 100%);
+    border-radius: 2px;
+  }
+
+  .j-connector svg {
+    position: relative;
+    z-index: 1;
+    margin-left: auto;
+    margin-right: 2px;
+    color: var(--color-primary-dark);
+  }
+
+  /* Equal-Width Stage Cards */
+  .j-card {
+    position: relative;
+    border-radius: 18px;
+    padding: 1.25rem 1.4rem;
+    background: #FFFFFF;
+    border: 1.5px solid #E3ECF6;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    outline: none;
+    transition:
+      transform 0.36s var(--ease-expo),
+      border-color 0.28s ease,
+      box-shadow 0.36s var(--ease-expo),
+      background-color 0.28s ease;
+  }
+
+  .j-card:hover,
+  .j-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+    background: #F6FAFF;
+    box-shadow: 0 16px 32px -16px rgba(20, 35, 54, 0.16);
+  }
+
+  /* Rounded-Square Icon Tile */
+  .j-icon-tile {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #EEF5FE;
+    color: var(--color-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.28s ease, color 0.28s ease, transform 0.32s var(--ease-expo);
+  }
+
+  .j-card:hover .j-icon-tile,
+  .j-card:focus-visible .j-icon-tile {
+    background: var(--color-navy);
+    color: var(--color-primary);
+    transform: scale(1.06);
+  }
+
+  .j-card-body {
+    min-width: 0;
+  }
+
+  .j-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    line-height: 1.2;
+    color: var(--color-black);
+    margin-bottom: 0.22rem;
+    letter-spacing: 0.01em;
+  }
+
+  .j-meta {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--color-gray-600);
+    line-height: 1.4;
+  }
+
+  .j-sep {
+    opacity: 0.4;
+    margin: 0 0.2rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-in {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  /* =========================================================
+     RESPONSIVE BREAKPOINTS
+     ========================================================= */
+  @media (max-width: 960px) {
+    .section-about {
+      align-items: flex-start;
+      padding: 2.25rem 0 3.5rem;
+    }
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .founder-visual {
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    .journey-flow {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+    .j-connector {
+      height: 26px;
+    }
+    .j-connector-line {
+      left: 50%;
+      right: auto;
+      top: 0;
+      bottom: 6px;
+      width: 1.5px;
+      height: auto;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #D5E2F2 0%, var(--color-primary) 100%);
+    }
+    .j-connector svg {
+      margin: auto 0 0;
+      transform: rotate(90deg);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .section-about {
+      padding: 1.5rem 0 2.75rem;
+    }
+    .about-grid {
+      gap: 1.85rem;
+    }
+    .founder-visual {
+      max-width: min(275px, 78vw);
+      padding: 0 12px 12px 0;
+    }
+    .founder-card-back {
+      inset: 14px 0 0 14px;
+      border-radius: 22px;
+    }
+    .founder-card-front {
+      border-radius: 22px;
+    }
+    .founder-badge {
+      padding: 0.5rem 1.15rem;
+      font-size: 0.7rem;
+      bottom: 14px;
+    }
+    .about-headline {
+      font-size: clamp(1.85rem, 7.6vw, 2.5rem);
+    }
+    .about-lead {
+      font-size: 0.95rem;
+      margin-bottom: 1.3rem;
+    }
+    .edu-cards-row {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+    .edu-card {
+      padding: 1.15rem 1.25rem;
+      border-radius: 16px;
+    }
+    .journey-wrapper {
+      margin-top: 1.6rem;
+      padding-top: 1.35rem;
+    }
+    .j-card {
+      padding: 1rem 1.15rem;
+      border-radius: 16px;
+    }
+  }
+</style>

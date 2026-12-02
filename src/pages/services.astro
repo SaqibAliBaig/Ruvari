@@ -1,0 +1,292 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { expertiseFields } from '../data/expertise';
+---
+
+<Layout
+  title="My Expertise · Five ways to connect | RUVARI"
+  description="Creative work, live experiences, business insight, people strategy, and leadership — five ways to connect with RUVARI."
+  activeNav="My Expertise"
+>
+  <section class="services-hero">
+    <div class="container-wide">
+      <div class="services-header-row">
+        <div>
+          <span class="section-sub">MY EXPERTISE</span>
+          <h1 class="page-headline">Five ways to connect.</h1>
+        </div>
+        <p class="lead-text">
+          Creative work, live experiences, business insight and people strategy — shaped around the same standard of care.
+        </p>
+      </div>
+
+      <div class="services-five-grid">
+        {expertiseFields.map((field) => (
+          <a href={`/portfolio/${field.slug}`} class={`service-card theme-${field.cardTheme}`}>
+            <div class="service-card-top">
+              <span class="service-num">{field.num}</span>
+              <span class="service-glyph" aria-hidden="true">
+                {field.icon === 'pen' && (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                    <path d="M2 2l7.586 7.586"></path>
+                    <circle cx="11" cy="11" r="2"></circle>
+                  </svg>
+                )}
+                {field.icon === 'mic' && (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                  </svg>
+                )}
+                {field.icon === 'chart' && (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                  </svg>
+                )}
+                {field.icon === 'people' && (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                )}
+                {field.icon === 'chat' && (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                )}
+              </span>
+            </div>
+
+            <div class="service-card-body">
+              <h2>{field.title}</h2>
+              <ul class="service-sublist">
+                {field.cardItems.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="service-card-footer">
+              <span>Explore</span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .services-hero {
+    padding: 5.5rem 0 7rem;
+  }
+
+  .services-header-row {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+    align-items: end;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-sub {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-gray-600);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-headline {
+    font-size: clamp(2.5rem, 4.4vw, 3.8rem);
+    color: var(--color-black);
+    line-height: 1.08;
+  }
+
+  .lead-text {
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--color-gray-600);
+    max-width: 440px;
+    justify-self: end;
+  }
+
+  .services-five-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+  }
+
+  .service-card {
+    border-radius: 24px;
+    padding: 1.85rem 1.55rem 1.75rem;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s var(--ease-expo), box-shadow 0.4s var(--ease-expo);
+  }
+
+  .service-card:hover {
+    transform: translateY(-10px);
+  }
+
+  .theme-blue {
+    background: linear-gradient(165deg, #74B4FD 0%, #6DAFFD 100%);
+    color: var(--color-black);
+  }
+  .theme-blue .service-glyph {
+    background: var(--color-navy-deep);
+    color: #FFFFFF;
+  }
+
+  .theme-dark {
+    background: linear-gradient(165deg, #16263B 0%, #0B1524 100%);
+    color: #FFFFFF;
+  }
+  .theme-dark .service-glyph {
+    background: var(--color-primary);
+    color: var(--color-navy-deep);
+  }
+
+  .theme-ice {
+    background: linear-gradient(165deg, #E5F0FE 0%, #DCEBFE 100%);
+    color: var(--color-black);
+  }
+  .theme-ice .service-glyph {
+    background: var(--color-navy-deep);
+    color: #FFFFFF;
+  }
+
+  .theme-white {
+    background: #FFFFFF;
+    color: var(--color-black);
+    border: 1.5px solid #D8E4F3;
+  }
+  .theme-white .service-glyph {
+    background: var(--color-primary);
+    color: var(--color-navy-deep);
+  }
+
+  .theme-periwinkle {
+    background: linear-gradient(165deg, #C7DFFE 0%, #B8D6FD 100%);
+    color: var(--color-black);
+  }
+  .theme-periwinkle .service-glyph {
+    background: var(--color-navy-deep);
+    color: #FFFFFF;
+  }
+
+  .service-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2.25rem;
+  }
+
+  .service-num {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    opacity: 0.72;
+  }
+
+  .service-glyph {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.38s var(--ease-expo);
+  }
+
+  .service-card:hover .service-glyph {
+    transform: scale(1.1) rotate(-5deg);
+  }
+
+  .service-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-card-body h2 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin-bottom: 1.65rem;
+  }
+
+  .service-sublist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding-bottom: 1.75rem;
+  }
+
+  .service-sublist li {
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.82;
+  }
+
+  .service-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(11, 18, 32, 0.12);
+    font-weight: 700;
+    font-size: 0.94rem;
+  }
+
+  .theme-dark .service-card-footer {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .service-card-footer svg {
+    transition: transform 0.32s var(--ease-expo);
+  }
+
+  .service-card:hover .service-card-footer svg {
+    transform: translateX(6px);
+  }
+
+  @media (max-width: 1220px) {
+    .services-five-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .services-header-row {
+      grid-template-columns: 1fr;
+    }
+    .lead-text {
+      justify-self: start;
+    }
+    .services-five-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .services-five-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,675 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface DummyTestimonial {
+  id: number;
+  name: string;
+  company: string;
+  rating: number;
+  ratingLabel: string;
+  quote: string;
+  avatarBg: string;
+  avatarFg: string;
+}
+
+const testimonials: DummyTestimonial[] = [
+  {
+    id: 1,
+    name: 'Alex Carter',
+    company: 'Northstar Studios',
+    rating: 5,
+    ratingLabel: '5.0',
+    quote:
+      'Clean design thinking, sharp visual consistency, and effortless communication from concept to final delivery. Every detail felt intentional.',
+    avatarBg: '#E6F1FE',
+    avatarFg: '#142336',
+  },
+  {
+    id: 2,
+    name: 'Priya Menon',
+    company: 'Crestline Events',
+    rating: 5,
+    ratingLabel: '5.0',
+    quote:
+      'From stage curation to audience flow, the entire experience was executed with warmth, clarity, and impressive polish throughout.',
+    avatarBg: '#142336',
+    avatarFg: '#6DAFFD',
+  },
+  {
+    id: 3,
+    name: 'Daniel Brooks',
+    company: 'Harbor & Co.',
+    rating: 5,
+    ratingLabel: '4.9',
+    quote:
+      'Thoughtful strategy backed by clear insights. They helped connect our brand voice, team culture, and customer experience seamlessly.',
+    avatarBg: '#DCEBFE',
+    avatarFg: '#1E3A5F',
+  },
+  {
+    id: 4,
+    name: 'Meera Nair',
+    company: 'Verve Collective',
+    rating: 5,
+    ratingLabel: '5.0',
+    quote:
+      'A rare blend of creative flair and structured execution. Our visual identity and launch collateral stood out immediately.',
+    avatarBg: '#EFF6FF',
+    avatarFg: '#142336',
+  },
+  {
+    id: 5,
+    name: 'Rohan Verma',
+    company: 'MetricWorks',
+    rating: 5,
+    ratingLabel: '4.9',
+    quote:
+      'Clear dashboards, strong storytelling, and dependable follow-through. Working together turned complex ideas into simple action.',
+    avatarBg: '#1E334D',
+    avatarFg: '#FFFFFF',
+  },
+];
+---
+
+<Layout
+  title="Testimonials · What Our Clients Say | RUVARI"
+  description="Client feedback, ratings, and stories across brand design, live experiences, and creative strategy."
+  activeNav="Testimonials"
+  hideFooter={true}
+>
+  <section class="tm-page" aria-label="Client Testimonials">
+    <div class="tm-container">
+      <!-- Centered Editorial Title -->
+      <header class="tm-header anim-in" style="--d: 0.04s;">
+        <h1 class="tm-title">What Our Clients Say</h1>
+        <p class="tm-subtitle">Dummy showcase · feedback, icons, and ratings from collaborators.</p>
+      </header>
+
+      <!-- 3-Card Layered Perspective Stage -->
+      <div class="tm-stage anim-in" id="tm-stage" style="--d: 0.12s;">
+        {testimonials.map((item, idx) => (
+          <article
+            class="tm-card"
+            data-index={idx}
+            data-pos={idx === 1 ? '0' : idx === 0 ? '-1' : idx === 2 ? '1' : 'hidden'}
+            tabindex={idx === 1 ? '0' : '-1'}
+            role="button"
+            aria-label={`Testimonial by ${item.name} from ${item.company}, rated ${item.ratingLabel} out of 5`}
+          >
+            <!-- Overlapping Circular Dummy User Icon -->
+            <div
+              class="tm-avatar"
+              style={`--av-bg: ${item.avatarBg}; --av-fg: ${item.avatarFg};`}
+              aria-hidden="true"
+            >
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+
+            <!-- Sculptural Offset Accent Back Shell + Slanted White Card -->
+            <svg class="tm-shape-svg" viewBox="0 0 360 410" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                class="tm-accent-path"
+                d="M 38 28 L 322 28 Q 348 28 348 54 L 348 344 Q 348 372 321 368 L 37 330 Q 12 326 12 300 L 12 54 Q 12 28 38 28 Z"
+              />
+              <path
+                class="tm-white-path"
+                d="M 38 28 L 322 28 Q 348 28 348 54 L 348 344 Q 348 372 321 368 L 37 330 Q 12 326 12 300 L 12 54 Q 12 28 38 28 Z"
+              />
+            </svg>
+
+            <!-- Card Text Content -->
+            <div class="tm-card-body">
+              <h2 class="tm-name">{item.name}</h2>
+              <p class="tm-company">{item.company}</p>
+
+              <!-- Crisp Dummy Star Ratings -->
+              <div class="tm-rating" aria-label={`Rated ${item.ratingLabel} out of 5 stars`}>
+                <div class="tm-stars" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map(() => (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                  ))}
+                </div>
+                <span class="tm-rating-num">{item.ratingLabel}</span>
+              </div>
+
+              <!-- Signature Quote Mark Icon -->
+              <div class="tm-quote-icon" aria-hidden="true">
+                <svg width="24" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
+                </svg>
+              </div>
+
+              <p class="tm-quote">{item.quote}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Pagination Dots & Subtle Arrows (Matching Reference Bottom Dots) -->
+      <div class="tm-controls anim-in" style="--d: 0.2s;">
+        <button type="button" class="tm-arrow-btn" id="tm-prev" aria-label="Previous testimonial">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+
+        <div class="tm-dots" id="tm-dots" role="tablist" aria-label="Select testimonial">
+          {testimonials.map((item, idx) => (
+            <button
+              type="button"
+              class={`tm-dot ${idx === 1 ? 'is-active' : ''}`}
+              data-dot={idx}
+              role="tab"
+              aria-selected={idx === 1 ? 'true' : 'false'}
+              aria-label={`View testimonial from ${item.name}`}
+            ></button>
+          ))}
+        </div>
+
+        <button type="button" class="tm-arrow-btn" id="tm-next" aria-label="Next testimonial">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .tm-page {
+    min-height: calc(100vh - 75px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    padding: clamp(1.75rem, 4vh, 3.25rem) 1.25rem clamp(2rem, 5vh, 3.5rem);
+    overflow: hidden;
+  }
+
+  .tm-container {
+    width: 100%;
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  @keyframes tmFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .anim-in {
+    animation: tmFadeUp 0.68s var(--ease-expo) var(--d, 0s) both;
+  }
+
+  /* Centered Header */
+  .tm-header {
+    text-align: center;
+    margin-bottom: clamp(2rem, 4.5vh, 3.25rem);
+  }
+
+  .tm-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    color: var(--color-black);
+    letter-spacing: 0.005em;
+    line-height: 1.12;
+    margin-bottom: 0.5rem;
+  }
+
+  .tm-subtitle {
+    font-size: clamp(0.9rem, 1.1vw, 1.02rem);
+    color: var(--color-gray-600);
+    font-weight: 400;
+  }
+
+  /* =========================================================
+     3-CARD LAYERED STAGE (EXACT REFERENCE SILHOUETTE)
+     ========================================================= */
+  .tm-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(390px, 52vh, 455px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: clamp(1.25rem, 3vh, 2rem);
+    touch-action: pan-y;
+  }
+
+  .tm-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(290px, 28vw, 355px);
+    height: clamp(360px, 47vh, 415px);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform 0.62s var(--ease-expo),
+      opacity 0.5s ease,
+      filter 0.5s ease;
+    will-change: transform, opacity;
+  }
+
+  /* Overlapping Circular Avatar Icon */
+  .tm-avatar {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: var(--av-bg);
+    color: var(--av-fg);
+    border: 4px solid #FFFFFF;
+    box-shadow: 0 12px 26px -8px rgba(20, 35, 54, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.45s var(--ease-expo), box-shadow 0.45s ease;
+  }
+
+  .tm-card[data-pos="0"]:hover .tm-avatar {
+    transform: translateX(-50%) translateY(-3px) scale(1.03);
+  }
+
+  /* Vector Sculptural Card Layers (Accent Shell + Crisp Slanted White Card) */
+  .tm-shape-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .tm-accent-path {
+    fill: var(--color-primary);
+    transition: transform 0.62s var(--ease-expo), fill 0.45s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .tm-white-path {
+    fill: #FFFFFF;
+    filter: drop-shadow(0 20px 36px rgba(20, 35, 54, 0.11));
+    transition: filter 0.45s ease;
+  }
+
+  /* Position-Specific Accent Offsets Matching Reference Image Exactly */
+  .tm-card[data-pos="0"] {
+    z-index: 10;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+
+  .tm-card[data-pos="0"] .tm-accent-path {
+    fill: var(--color-primary);
+    transform: translate(11px, -11px);
+  }
+
+  .tm-card[data-pos="0"] .tm-white-path {
+    filter: drop-shadow(0 26px 46px rgba(20, 35, 54, 0.15));
+  }
+
+  .tm-card[data-pos="-1"] {
+    z-index: 6;
+    opacity: 0.92;
+    transform: translate(calc(-50% - min(345px, 29vw)), -48%) scale(0.84);
+  }
+
+  .tm-card[data-pos="-1"] .tm-accent-path {
+    fill: var(--color-primary);
+    transform: translate(-11px, -10px);
+  }
+
+  .tm-card[data-pos="-1"]:hover {
+    opacity: 1;
+    transform: translate(calc(-50% - min(345px, 29vw)), -50%) scale(0.87);
+  }
+
+  .tm-card[data-pos="1"] {
+    z-index: 6;
+    opacity: 0.92;
+    transform: translate(calc(-50% + min(345px, 29vw)), -48%) scale(0.84);
+  }
+
+  .tm-card[data-pos="1"] .tm-accent-path {
+    fill: var(--color-primary);
+    transform: translate(-10px, 11px);
+  }
+
+  .tm-card[data-pos="1"]:hover {
+    opacity: 1;
+    transform: translate(calc(-50% + min(345px, 29vw)), -50%) scale(0.87);
+  }
+
+  .tm-card[data-pos="hidden"] {
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -44%) scale(0.66);
+  }
+
+  /* Card Text Layout */
+  .tm-card-body {
+    position: relative;
+    z-index: 4;
+    height: 100%;
+    padding: 4.75rem 2rem 4.35rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .tm-name {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-black);
+    line-height: 1.2;
+    margin-bottom: 0.2rem;
+  }
+
+  .tm-company {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--color-gray-400);
+    margin-bottom: 0.65rem;
+  }
+
+  .tm-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.24rem 0.65rem;
+    border-radius: 9999px;
+    background: #FFFBEB;
+    border: 1px solid #FEF3C7;
+    margin-bottom: 0.7rem;
+  }
+
+  .tm-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: #F59E0B;
+  }
+
+  .tm-rating-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #92400E;
+    line-height: 1;
+  }
+
+  .tm-quote-icon {
+    color: var(--color-primary);
+    margin-bottom: 0.55rem;
+    line-height: 1;
+  }
+
+  .tm-quote {
+    font-size: 0.9rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--color-gray-600);
+    max-width: 265px;
+  }
+
+  /* =========================================================
+     BOTTOM PAGINATION DOTS + SUBTLE ARROWS
+     ========================================================= */
+  .tm-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .tm-arrow-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid #E1EAF4;
+    background: #FFFFFF;
+    color: var(--color-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease, transform 0.28s var(--ease-expo);
+  }
+
+  .tm-arrow-btn:hover {
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+
+  .tm-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .tm-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid #BDD9FD;
+    background: transparent;
+    padding: 0;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.28s var(--ease-expo);
+  }
+
+  .tm-dot:hover {
+    border-color: var(--color-primary);
+    transform: scale(1.15);
+  }
+
+  .tm-dot.is-active {
+    border-color: var(--color-primary-dark);
+    background: var(--color-primary);
+    transform: scale(1.15);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-in {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .tm-card[data-pos="-1"] {
+      transform: translate(calc(-50% - 240px), -48%) scale(0.76);
+      opacity: 0.6;
+    }
+    .tm-card[data-pos="1"] {
+      transform: translate(calc(-50% + 240px), -48%) scale(0.76);
+      opacity: 0.6;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .tm-page {
+      min-height: calc(100dvh - 66px);
+      padding: 1.75rem 1rem 2.25rem;
+    }
+    .tm-header {
+      margin-bottom: 1.5rem;
+    }
+    .tm-stage {
+      height: 395px;
+      margin-bottom: 1rem;
+    }
+    .tm-card {
+      width: min(335px, 90vw);
+      height: 368px;
+    }
+    .tm-avatar {
+      width: 68px;
+      height: 68px;
+      top: -6px;
+    }
+    .tm-card-body {
+      padding: 4.35rem 1.45rem 3.8rem;
+    }
+    .tm-quote {
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+    .tm-card[data-pos="-1"],
+    .tm-card[data-pos="1"] {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .tm-card[data-pos="0"] {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .tm-arrow-btn {
+      width: 44px;
+      height: 44px;
+    }
+    .tm-dot {
+      width: 12px;
+      height: 12px;
+    }
+  }
+</style>
+
+<script>
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.tm-card'));
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.tm-dot'));
+  const prevBtn = document.getElementById('tm-prev');
+  const nextBtn = document.getElementById('tm-next');
+  const stage = document.getElementById('tm-stage');
+
+  const total = cards.length;
+  let active = 1; // Start centered on card #2 so left, center, right are balanced immediately
+  let autoTimer: number | undefined;
+
+  function render() {
+    cards.forEach((card, idx) => {
+      let diff = idx - active;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+
+      let pos = 'hidden';
+      if (diff === 0) pos = '0';
+      else if (diff === -1) pos = '-1';
+      else if (diff === 1) pos = '1';
+
+      card.setAttribute('data-pos', pos);
+      card.setAttribute('tabindex', diff === 0 ? '0' : '-1');
+    });
+
+    dots.forEach((dot, idx) => {
+      const isCurrent = idx === active;
+      dot.classList.toggle('is-active', isCurrent);
+      dot.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+    });
+  }
+
+  function goTo(index: number) {
+    active = ((index % total) + total) % total;
+    render();
+  }
+
+  function startAuto() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    stopAuto();
+    autoTimer = window.setInterval(() => goTo(active + 1), 4800);
+  }
+
+  function stopAuto() {
+    if (autoTimer) {
+      window.clearInterval(autoTimer);
+      autoTimer = undefined;
+    }
+  }
+
+  prevBtn?.addEventListener('click', () => {
+    goTo(active - 1);
+    startAuto();
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    goTo(active + 1);
+    startAuto();
+  });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      goTo(idx);
+      startAuto();
+    });
+  });
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => {
+      if (idx !== active) {
+        goTo(idx);
+        startAuto();
+      }
+    });
+  });
+
+  stage?.addEventListener('mouseenter', stopAuto);
+  stage?.addEventListener('mouseleave', startAuto);
+
+  window.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (e.key === 'ArrowLeft') {
+      goTo(active - 1);
+      startAuto();
+    } else if (e.key === 'ArrowRight') {
+      goTo(active + 1);
+      startAuto();
+    }
+  });
+
+  // Basic touch swipe
+  let touchStartX = 0;
+  stage?.addEventListener(
+    'touchstart',
+    (e: TouchEvent) => {
+      touchStartX = e.changedTouches[0].clientX;
+      stopAuto();
+    },
+    { passive: true }
+  );
+  stage?.addEventListener(
+    'touchend',
+    (e: TouchEvent) => {
+      const delta = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(delta) > 40) {
+        goTo(delta < 0 ? active + 1 : active - 1);
+      }
+      startAuto();
+    },
+    { passive: true }
+  );
+
+  render();
+  startAuto();
+</script>

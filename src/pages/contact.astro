@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactView from '../components/ContactView.astro';
+---
+
+<Layout
+  title="Contact · Let's connect | RUVARI"
+  description="Tell me about your project. Connect with Rahul V Kumar for branding, events, talent strategy and business insights."
+  activeNav="Contact"
+  hideFooter={true}
+>
+  <div class="contact-page">
+    <ContactView />
+  </div>
+</Layout>
+
+<style>
+  .contact-page {
+    min-height: calc(100vh - 75px);
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+  }
+</style>

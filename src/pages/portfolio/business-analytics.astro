@@ -1,0 +1,93 @@
+---
+import ExpertiseShowcase, { type ShowcaseCard } from '../../components/ExpertiseShowcase.astro';
+
+const cards: ShowcaseCard[] = [
+  {
+    id: '01',
+    info: 'Operations & Strategy',
+    title: 'Business Analysis',
+    description:
+      'Translating stakeholder objectives and operational workflows into structured requirements and measurable improvements.',
+    spec: 'Requirements · Scope',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '02',
+    info: 'Executive Reporting',
+    title: 'KPI Dashboards',
+    description:
+      'Clean, scannable leadership dashboards built to surface high-priority operational signals at a glance.',
+    spec: 'BI Dashboards · Live KPIs',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '03',
+    info: 'Diagnostic Analytics',
+    title: 'Data Insights',
+    description:
+      'Uncovering trends, bottlenecks, and performance drivers hidden inside raw operational and customer datasets.',
+    spec: 'Trends · Cohort Analysis',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '04',
+    info: 'Workflow Clarity',
+    title: 'Process Mapping',
+    description:
+      'Visual workflow diagnostics pinpointing cross-team handoff friction and opportunities for streamlined execution.',
+    spec: 'As-Is · To-Be Flows',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '05',
+    info: 'Workforce Metrics',
+    title: 'HR & Funnel Analytics',
+    description:
+      'Tracking hiring velocity, stage-by-stage conversion, and retention patterns for evidence-based people decisions.',
+    spec: 'Hiring Funnel · Retention',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '06',
+    info: 'Data Storytelling',
+    title: 'Executive Decks',
+    description:
+      'Transforming dense spreadsheets into crisp, visually structured briefs leadership can act on immediately.',
+    spec: 'Board · Strategy Briefs',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '07',
+    info: 'Ops Efficiency',
+    title: 'Reporting Automation',
+    description:
+      'Replacing repetitive manual updates with standardized, dependable weekly and monthly reporting views.',
+    spec: 'Automated · Templates',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '08',
+    info: 'Strategic Insight',
+    title: 'Market Research',
+    description:
+      'Structured industry scans and competitive benchmarks grounding product and brand decisions in clear evidence.',
+    spec: 'Benchmarks · Positioning',
+    image: '/images/creative-mockup.jpg',
+  },
+  {
+    id: '09',
+    info: 'Growth Tracking',
+    title: 'Performance Reviews',
+    description:
+      'Objective quarterly tracking frameworks connecting team deliverables directly to measurable business outcomes.',
+    spec: 'OKRs · Quarterly Impact',
+    image: '/images/creative-mockup.jpg',
+  },
+];
+---
+
+<ExpertiseShowcase
+  pageTitle="Business & Analytics"
+  subtitle="Turning complex numbers into clear executive decisions."
+  cards={cards}
+/>

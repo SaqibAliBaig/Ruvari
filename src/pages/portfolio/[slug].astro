@@ -1,0 +1,461 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { expertiseFields, type ExpertiseField } from '../../data/expertise';
+
+export function getStaticPaths() {
+  const dedicatedSlugs = new Set([
+    'creative-design',
+    'events-experiences',
+    'business-analytics',
+  ]);
+
+  return expertiseFields
+    .filter((field) => !dedicatedSlugs.has(field.slug))
+    .map((field) => ({
+      params: { slug: field.slug },
+      props: { field },
+    }));
+}
+
+interface Props {
+  field: ExpertiseField;
+}
+
+const { field } = Astro.props;
+---
+
+<Layout
+  title={`${field.title} · Coming Soon | RUVARI`}
+  description={`${field.title} — ${field.heroHeadline} Coming soon.`}
+  activeNav="My Expertise"
+  hideChrome={true}
+>
+  <div class="cs-page">
+    <!-- Identical Minimal Balanced Top Bar (RUVARI Logo Left + Back Pill Right) -->
+    <div class="cs-topbar">
+      <div class="container-wide cs-topbar-inner">
+        <a href="/" class="cs-brand" aria-label="RUVARI — Home">
+          <img
+            src="/images/ruvari-logo.png"
+            alt="RUVARI — Designed to Connect"
+            width="193"
+            height="71"
+          />
+        </a>
+
+        <a href="/portfolio/expertise" class="cs-back-btn" aria-label="Back to My Expertise">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Centered Main Stage (Same Visual Structure as Coverflow Pages) -->
+    <div class="cs-main">
+      <header class="cs-header anim-in" style="--d: 0.04s;">
+        <h1 class="cs-title">{field.title}</h1>
+        <p class="cs-subtitle">{field.heroHeadline}</p>
+      </header>
+
+      <!-- Layered Minimal Coming Soon Stage Echoing the Coverflow Depth -->
+      <section class="cs-stage anim-in" style="--d: 0.14s;" aria-label="Coming Soon">
+        <div class="cs-ghost cs-ghost-left" aria-hidden="true"></div>
+        <div class="cs-ghost cs-ghost-right" aria-hidden="true"></div>
+
+        <div class="cs-card">
+          <div class="cs-card-banner">
+            <div class="cs-banner-glow" aria-hidden="true"></div>
+            <span class="cs-icon-circle" aria-hidden="true">
+              {field.icon === 'people' && (
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              )}
+              {field.icon === 'chat' && (
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              )}
+            </span>
+          </div>
+
+          <div class="cs-card-body">
+            <span class="cs-status-pill">
+              <span class="cs-pulse-dot" aria-hidden="true"></span>
+              <span>COMING SOON</span>
+            </span>
+
+            <h2 class="cs-card-heading">Showcase in Progress</h2>
+            <p class="cs-card-copy">
+              Selected work and highlights for {field.title} are being curated and will be live here soon.
+            </p>
+
+            <div class="cs-actions">
+              <a href="/connect" class="cs-cta-btn">
+                <span class="cs-cta-fill" aria-hidden="true"></span>
+                <span class="cs-cta-label">Let’s Talk</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .cs-page {
+    position: relative;
+    min-height: 100vh;
+    background: #FFFFFF;
+    color: var(--color-black);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  @keyframes fadeUpIn {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .anim-in {
+    animation: fadeUpIn 0.68s var(--ease-expo) var(--d, 0s) both;
+  }
+
+  /* =========================================================
+     IDENTICAL MINIMAL TOP BAR (LOGO LEFT + BACK RIGHT)
+     ========================================================= */
+  .cs-topbar {
+    width: 100%;
+    flex-shrink: 0;
+    z-index: 40;
+  }
+
+  .cs-topbar-inner {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .cs-brand {
+    display: inline-flex;
+    align-items: center;
+    transition: opacity 0.2s ease, transform 0.28s var(--ease-expo);
+  }
+
+  .cs-brand img {
+    height: 40px;
+    width: auto;
+    display: block;
+  }
+
+  .cs-brand:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+
+  .cs-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 40px;
+    padding: 0 1.2rem;
+    border-radius: 9999px;
+    background: #FFFFFF;
+    border: 1.5px solid #E1EAF4;
+    color: var(--color-navy);
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 4px 14px -8px rgba(20, 35, 54, 0.14);
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.28s var(--ease-expo),
+      box-shadow 0.28s ease;
+  }
+
+  .cs-back-btn svg {
+    transition: transform 0.28s var(--ease-expo);
+  }
+
+  .cs-back-btn:hover {
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+    color: #FFFFFF;
+    transform: translateY(-1.5px);
+    box-shadow: 0 10px 22px -10px rgba(20, 35, 54, 0.34);
+  }
+
+  .cs-back-btn:hover svg {
+    transform: translateX(-3px);
+  }
+
+  /* =========================================================
+     CENTERED MAIN STAGE
+     ========================================================= */
+  .cs-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.25rem clamp(2rem, 5vh, 3.25rem);
+  }
+
+  .cs-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto clamp(1.75rem, 4vh, 2.75rem);
+  }
+
+  .cs-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+    line-height: 1.06;
+    color: var(--color-black);
+    margin-bottom: 0.55rem;
+    letter-spacing: 0.01em;
+  }
+
+  .cs-subtitle {
+    font-size: clamp(0.98rem, 1.3vw, 1.15rem);
+    font-weight: 400;
+    color: var(--color-gray-600);
+    line-height: 1.5;
+  }
+
+  /* =========================================================
+     LAYERED COMING SOON CARD (ECHOING COVERFLOW SILHOUETTE)
+     ========================================================= */
+  .cs-stage {
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0;
+  }
+
+  .cs-ghost {
+    position: absolute;
+    top: 50%;
+    width: clamp(240px, 28vw, 320px);
+    height: 330px;
+    border-radius: 24px;
+    background: linear-gradient(165deg, #F3F8FF 0%, #EBF3FE 100%);
+    border: 1.5px solid #E1ECF9;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .cs-ghost-left {
+    left: 50%;
+    transform: translate(calc(-50% - 76%), -50%) scale(0.86);
+    opacity: 0.78;
+  }
+
+  .cs-ghost-right {
+    left: 50%;
+    transform: translate(calc(-50% + 76%), -50%) scale(0.86);
+    opacity: 0.78;
+  }
+
+  .cs-card {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 26px;
+    background: #FFFFFF;
+    border: 1.5px solid rgba(109, 175, 253, 0.42);
+    overflow: hidden;
+    box-shadow: 0 28px 60px -18px rgba(14, 28, 48, 0.24);
+    text-align: center;
+  }
+
+  .cs-card-banner {
+    position: relative;
+    height: 158px;
+    background: linear-gradient(155deg, #16263B 0%, #0E1B2D 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .cs-banner-glow {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(109, 175, 253, 0.28) 0%, rgba(109, 175, 253, 0) 68%);
+    pointer-events: none;
+  }
+
+  .cs-icon-circle {
+    position: relative;
+    z-index: 1;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-navy-deep);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 10px rgba(109, 175, 253, 0.16);
+  }
+
+  .cs-card-body {
+    padding: 1.85rem 2rem 2.15rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cs-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.34rem 0.9rem;
+    border-radius: 9999px;
+    background: #EFF6FF;
+    border: 1px solid rgba(109, 175, 253, 0.35);
+    color: var(--color-navy);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    margin-bottom: 1.05rem;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(109, 175, 253, 0.55);
+    }
+    50% {
+      box-shadow: 0 0 0 6px rgba(109, 175, 253, 0);
+    }
+  }
+
+  .cs-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    animation: pulseDot 2.2s ease-in-out infinite;
+  }
+
+  .cs-card-heading {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    line-height: 1.18;
+    color: var(--color-black);
+    margin-bottom: 0.6rem;
+  }
+
+  .cs-card-copy {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--color-gray-600);
+    max-width: 340px;
+    margin-bottom: 1.6rem;
+  }
+
+  .cs-cta-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    color: var(--color-navy-deep);
+    font-weight: 600;
+    font-size: 0.92rem;
+    border-radius: 9999px;
+    height: 42px;
+    padding: 0 1.75rem;
+    box-shadow: 0 6px 16px rgba(109, 175, 253, 0.28);
+    transition: color 0.3s ease, transform 0.3s var(--ease-expo), box-shadow 0.3s ease;
+  }
+
+  .cs-cta-fill {
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: var(--color-navy);
+    transform: translateY(104%);
+    transition: transform 0.4s var(--ease-expo);
+  }
+
+  .cs-cta-btn:hover {
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(20, 35, 54, 0.24);
+  }
+
+  .cs-cta-btn:hover .cs-cta-fill {
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-in,
+    .cs-pulse-dot {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .cs-topbar-inner {
+      height: 66px;
+    }
+    .cs-ghost {
+      display: none;
+    }
+    .cs-brand img {
+      height: 34px;
+    }
+    .cs-back-btn {
+      height: 38px;
+      padding: 0 1rem;
+      font-size: 0.84rem;
+    }
+    .cs-main {
+      padding: 0.75rem 1.1rem 2.5rem;
+    }
+    .cs-title {
+      font-size: clamp(1.9rem, 8.2vw, 2.5rem);
+    }
+    .cs-card-banner {
+      height: 132px;
+    }
+    .cs-card-body {
+      padding: 1.45rem 1.25rem 1.75rem;
+    }
+    .cs-cta-btn {
+      height: 46px;
+      min-width: 170px;
+    }
+  }
+</style>

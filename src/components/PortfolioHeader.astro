@@ -247,10 +247,10 @@ const { active } = Astro.props;
   @media (max-width: 720px) {
     .p-header-inner {
       height: auto;
-      padding-top: 0.7rem;
-      padding-bottom: 0.75rem;
+      padding-top: 0.6rem;
+      padding-bottom: 0.65rem;
       grid-template-columns: 1fr auto;
-      row-gap: 0.7rem;
+      row-gap: 0.6rem;
     }
     .section-switcher {
       grid-column: 1 / -1;
@@ -262,20 +262,23 @@ const { active } = Astro.props;
     .switcher-tab {
       width: 100%;
       min-height: 38px;
-      padding: 0.45rem 0.75rem;
+      padding: 0.44rem 0.75rem;
       font-size: 0.85rem;
+    }
+    .switcher-tab.is-active {
+      box-shadow: 0 3px 10px rgba(20, 35, 54, 0.14);
     }
     .p-brand img {
       height: 34px;
     }
     .p-cta-btn {
-      height: 38px;
-      padding: 0 1.15rem;
+      height: 36px;
+      padding: 0 1.1rem;
       font-size: 0.84rem;
     }
     .home-nav-pill {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
     }
   }
 </style>

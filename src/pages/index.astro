@@ -240,11 +240,40 @@ const mobileNavItems = [
         <a
           href={item.href}
           class={`home-mobile-link ${item.name === 'Home' ? 'is-active' : ''}`}
+          aria-current={item.name === 'Home' ? 'page' : undefined}
         >
           {item.name}
         </a>
       ))}
     </nav>
+
+    <div class="home-mobile-socials">
+      <a href="https://www.instagram.com/the_ruvari?fqnt=cm1zMzg4MTA4NGN5" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+      <a href="https://www.facebook.com/share/1SGKE76Prk/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+        </svg>
+      </a>
+      <a href="https://www.linkedin.com/company/the-ruvari-events/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+          <rect x="2" y="9" width="4" height="12"></rect>
+          <circle cx="4" cy="4" r="2"></circle>
+        </svg>
+      </a>
+      <a href="https://share.google/TgjkSNEsgoXY3yzqH" target="_blank" rel="noopener noreferrer" aria-label="Google Business Page">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+      </a>
+    </div>
   </div>
 
   <!-- Clean In-Page Resume Viewer & Download Modal -->
@@ -268,7 +297,7 @@ const mobileNavItems = [
               <line x1="16" y1="17" x2="8" y2="17"></line>
             </svg>
           </span>
-          <div>
+          <div class="resume-id-text">
             <h2 id="resume-modal-title" class="resume-modal-title">Rahul V Kumar</h2>
             <p class="resume-modal-sub">Resume · PDF Document</p>
           </div>
@@ -280,14 +309,14 @@ const mobileNavItems = [
             target="_blank"
             rel="noopener noreferrer"
             class="resume-open-btn"
-            aria-label="Open Resume in New Tab"
+            aria-label="Open Resume PDF in New Tab"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
               <polyline points="15 3 21 3 21 9"></polyline>
               <line x1="10" y1="14" x2="21" y2="3"></line>
             </svg>
-            <span>Open</span>
+            <span>Open PDF</span>
           </a>
 
           <a
@@ -302,32 +331,134 @@ const mobileNavItems = [
             </svg>
             <span>Download</span>
           </a>
-
-          <button
-            type="button"
-            id="close-resume-btn"
-            class="resume-close-btn"
-            aria-label="Close Resume Preview"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
         </div>
-      </div>
 
-      <div class="resume-mobile-note">
-        <span>Viewing on mobile? Tap <strong>Open</strong> for native zoom or <strong>Download</strong> to save.</span>
+        <button
+          type="button"
+          id="close-resume-btn"
+          class="resume-close-btn"
+          aria-label="Close Resume Preview"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
 
       <div class="resume-viewer-body">
+        <!-- Desktop Full PDF Embed -->
         <iframe
           id="resume-frame"
           data-src="/docs/Rahul-V-Kumar-Resume.pdf#toolbar=0&navpanes=0&view=FitH"
           title="Rahul V Kumar — Resume"
           class="resume-iframe"
         ></iframe>
+
+        <!-- Crisp Native-Readable Mobile Resume View (Replaces Broken Mobile PDF Iframe) -->
+        <div class="resume-mobile-doc" aria-label="Mobile Readable Resume">
+          <div class="rmd-head">
+            <h3>RAHUL V KUMAR</h3>
+            <p class="rmd-role">IT Recruiter | Talent Acquisition Specialist</p>
+            <p class="rmd-contact">Bengaluru, Karnataka · +91 99805 88430 · iamrahulvkumar@gmail.com</p>
+          </div>
+
+          <section class="rmd-section">
+            <h4>Professional Summary</h4>
+            <p>
+              IT Recruiter with 1+ year of experience in IT and US Mortgage BPM hiring. Experienced in sourcing, screening, interview coordination, and end-to-end recruitment across AI, SAP, Cloud &amp; Infrastructure Services, Salesforce &amp; Adobe, and Business Excellence roles. Skilled in Naukri Recruiter, LinkedIn, Zwayam, and Boolean search, with an Offer-to-Join ratio of ~67%+ in IT hiring.
+            </p>
+          </section>
+
+          <section class="rmd-section">
+            <h4>Core Competencies</h4>
+            <div class="rmd-tags">
+              <span>Full-Cycle Recruitment</span>
+              <span>IT &amp; Niche Talent Acquisition</span>
+              <span>Talent Sourcing</span>
+              <span>Boolean Search</span>
+              <span>Candidate Screening</span>
+              <span>Hiring Manager Partnership</span>
+              <span>Offer Management</span>
+              <span>Interview Coordination</span>
+              <span>MIS Reporting</span>
+              <span>Stakeholder Management</span>
+            </div>
+          </section>
+
+          <section class="rmd-section">
+            <h4>Professional Experience</h4>
+
+            <div class="rmd-job">
+              <div class="rmd-job-top">
+                <strong>IT Recruiter – Talent Acquisition</strong>
+                <span>Aug 2026 – Present</span>
+              </div>
+              <p class="rmd-job-org">Visionet Systems · Bengaluru (Hybrid) · Full-time</p>
+              <ul>
+                <li>Progressed from Talent Acquisition intern to full-time IT Recruiter within 10 months.</li>
+                <li>Own full-cycle IT hiring across AI, SAP, Cloud &amp; Infrastructure, Salesforce &amp; Adobe, and Business Excellence.</li>
+                <li>Achieved a 75% selection rate across SAP requisitions and ~75% Offer-to-Join conversion rate.</li>
+              </ul>
+            </div>
+
+            <div class="rmd-job">
+              <div class="rmd-job-top">
+                <strong>Consultant – Talent Acquisition IT (Intern)</strong>
+                <span>Mar 2026 – Jul 2026</span>
+              </div>
+              <p class="rmd-job-org">Visionet Systems · Bengaluru · 5 Months</p>
+              <ul>
+                <li>Managed end-to-end IT recruitment for AI, Cloud Infrastructure, and SAP roles across LinkedIn, Naukri, and Zwayam.</li>
+                <li>Built niche Gen AI &amp; Agentic AI talent pipelines with ~60%+ Offer-to-Join ratio.</li>
+              </ul>
+            </div>
+
+            <div class="rmd-job">
+              <div class="rmd-job-top">
+                <strong>Consultant – Talent Acquisition BPM (Intern)</strong>
+                <span>Oct 2025 – Feb 2026</span>
+              </div>
+              <p class="rmd-job-org">Visionet Systems · Bengaluru · 5 Months</p>
+              <ul>
+                <li>Supported bulk hiring for US Mortgage process roles including Title Search, Underwriting, and Loan Origination.</li>
+              </ul>
+            </div>
+
+            <div class="rmd-job">
+              <div class="rmd-job-top">
+                <strong>Web Development Intern</strong>
+                <span>Apr 2023 – Jul 2023</span>
+              </div>
+              <p class="rmd-job-org">Ecoders · Bengaluru · 3 Months</p>
+              <ul>
+                <li>Built an Event Management System web application using HTML, CSS, JavaScript, Python, and MySQL.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="rmd-section">
+            <h4>Education</h4>
+            <div class="rmd-edu">
+              <strong>MBA – Business Analytics &amp; Human Resources</strong>
+              <span>Sapthagiri NPS University, Bengaluru · 2024 – 2026</span>
+            </div>
+            <div class="rmd-edu">
+              <strong>Bachelor of Computer Applications (BCA)</strong>
+              <span>Bangalore University · 2020 – 2023</span>
+            </div>
+          </section>
+
+          <section class="rmd-section">
+            <h4>Tools, Certifications &amp; Leadership</h4>
+            <ul>
+              <li><strong>Tools:</strong> LinkedIn, Naukri Recruiter, Zwayam (ATS), Power BI, Excel, ChatGPT, Claude, Python, Django, MySQL.</li>
+              <li><strong>Certification:</strong> Full Stack Web Development with Python Django Framework – Ecoders.</li>
+              <li><strong>Leadership:</strong> Rotaract Secretary (2026–27) &amp; President (2025–26), MBA Placement Coordinator, College MC, NASSCOM Summit Volunteer.</li>
+              <li><strong>Languages:</strong> English, Kannada, Hindi.</li>
+            </ul>
+          </section>
+        </div>
       </div>
     </div>
   </div>
@@ -1045,70 +1176,122 @@ const mobileNavItems = [
   }
 
   /* =========================================================
-     MOBILE OVERLAY NAVIGATION
+     MOBILE OVERLAY NAVIGATION (MATCHES SHARED DRAWER)
      ========================================================= */
   .home-mobile-overlay {
-    display: none;
+    display: flex;
     position: fixed;
     inset: 0;
     z-index: 999;
-    background-color: var(--navy);
+    background: linear-gradient(165deg, #142336 0%, #0B1524 100%);
     color: #FFFFFF;
     flex-direction: column;
     justify-content: space-between;
-    padding: 1.75rem 1.75rem 2.5rem;
-    font-family: var(--font-ui);
+    padding: max(1.25rem, env(safe-area-inset-top)) 1.5rem max(2rem, env(safe-area-inset-bottom));
+    font-family: var(--font-body);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.28s ease, transform 0.34s var(--ease-expo), visibility 0.28s ease;
   }
 
   .home-mobile-overlay.is-open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
   }
 
   .home-mobile-overlay-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .home-mobile-overlay-logo {
-    height: 44px;
+    height: 40px;
     width: auto;
     background: #FFFFFF;
     padding: 4px 10px;
     border-radius: 10px;
+    display: block;
   }
 
   .home-mobile-close {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
     color: #FFFFFF;
-    padding: 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .home-mobile-close:hover,
+  .home-mobile-close:active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #0B1524;
   }
 
   .home-mobile-links {
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
+    gap: 0.5rem;
     margin: auto 0;
   }
 
   .home-mobile-link {
-    font-family: var(--font-display);
-    font-size: 1.85rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
     font-weight: 400;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.015em;
     color: rgba(255, 255, 255, 0.88);
-    transition: color 0.2s ease, transform 0.25s var(--ease-snappy);
+    padding: 0.6rem 0.75rem;
+    border-radius: 14px;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.24s var(--ease-expo);
   }
 
   .home-mobile-link:hover,
   .home-mobile-link.is-active {
-    color: var(--accent);
-    transform: translateX(6px);
+    color: var(--color-primary);
+    background: rgba(109, 175, 253, 0.1);
+    transform: translateX(4px);
   }
 
-  .home-mobile-cta {
-    width: 100%;
-    height: 48px;
-    font-size: 1.05rem;
+  .home-mobile-socials {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .home-mobile-socials a {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .home-mobile-socials a:hover,
+  .home-mobile-socials a:active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #0B1524;
   }
 
   /* =========================================================
@@ -1147,13 +1330,17 @@ const mobileNavItems = [
     }
 
     .home-header {
-      background: #FFFFFF;
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(229, 236, 245, 0.85);
     }
 
     .home-header-inner {
       grid-template-columns: 1fr auto;
-      height: 66px;
+      height: 60px;
     }
 
     .home-nav-pill {
@@ -1164,6 +1351,8 @@ const mobileNavItems = [
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      width: 40px;
+      height: 40px;
     }
 
     .home-logo-img {
@@ -1173,12 +1362,13 @@ const mobileNavItems = [
 
     .home-stage {
       grid-template-columns: 1fr;
+      gap: 0;
+      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
     }
 
     .stage-left {
-      padding: 2rem 1.15rem 2.35rem;
-      background:
-        linear-gradient(135deg, #F5F6F8 0%, #FFFFFF 45%, #F7F8FA 75%, #FFFFFF 100%);
+      padding: 1.35rem 1.15rem 1.45rem;
+      background: #FFFFFF;
     }
 
     .editorial-stack {
@@ -1186,8 +1376,8 @@ const mobileNavItems = [
     }
 
     .home-headline {
-      font-size: clamp(1.95rem, 7.8vw, 2.95rem);
-      line-height: 1.16;
+      font-size: clamp(1.75rem, 7.6vw, 2.5rem);
+      line-height: 1.14;
     }
 
     .hl-line {
@@ -1195,78 +1385,79 @@ const mobileNavItems = [
     }
 
     .home-bio {
-      margin-top: 1.05rem;
+      margin-top: 0.65rem;
       max-width: 520px;
-      font-size: clamp(0.96rem, 3.8vw, 1.12rem);
-      line-height: 1.6;
+      font-size: 0.94rem;
+      line-height: 1.56;
       text-wrap: normal;
     }
 
     .portfolio-cta-wrap {
-      margin-top: 1.55rem;
+      margin-top: 1.15rem;
       width: 100%;
     }
 
     .home-pill-btn,
     .home-pill-secondary {
-      min-width: 140px;
-      height: 46px;
-      font-size: 0.94rem;
+      min-width: 136px;
+      height: 44px;
+      font-size: 0.92rem;
     }
 
     .stage-right {
+      margin: 0 1rem;
       background:
-        radial-gradient(circle at 50% 32%, rgba(109, 175, 253, 0.16) 0%, rgba(20, 35, 54, 0) 62%),
-        var(--navy);
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      padding: 2rem 1.25rem max(2.25rem, env(safe-area-inset-bottom));
+        radial-gradient(circle at 50% 34%, rgba(109, 175, 253, 0.2) 0%, rgba(20, 35, 54, 0) 62%),
+        linear-gradient(165deg, #16283E 0%, #0E1B2B 100%);
+      border-radius: 24px;
+      padding: 1rem 1.2rem 1.15rem;
       align-items: center;
       justify-content: flex-start;
-      gap: 1.25rem;
+      gap: 0.65rem;
+      box-shadow: 0 20px 40px -18px rgba(11, 21, 36, 0.34);
     }
 
     .mobile-portrait-wrap {
       display: flex;
       justify-content: center;
-      align-items: flex-end;
+      align-items: flex-start;
       width: 100%;
-      max-width: 340px;
-      height: clamp(255px, 68vw, 330px);
+      max-width: 280px;
+      height: clamp(190px, 50vw, 235px);
       overflow: hidden;
-      border-radius: 22px;
-      background: radial-gradient(circle at 50% 42%, rgba(109, 175, 253, 0.2) 0%, rgba(109, 175, 253, 0) 70%);
+      -webkit-mask-image: linear-gradient(to bottom, #000000 72%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, #000000 72%, rgba(0, 0, 0, 0) 100%);
     }
 
     .mobile-portrait-img {
       width: auto;
-      height: 132%;
+      height: 168%;
       max-width: none;
       object-fit: contain;
       object-position: top center;
-      transform: translateY(18%);
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
+      transform: translateY(-2%);
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.24));
     }
 
     .studio-callout {
       width: 100%;
       max-width: 440px;
-      padding: 1.15rem 0.25rem 0.25rem;
+      padding: 0.95rem 0.15rem 0.1rem;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .studio-title {
-      font-size: 1.28rem;
+      font-size: 1.24rem;
     }
 
     .studio-tagline {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       white-space: normal;
     }
 
     .studio-arrow-circle {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
     }
   }
 
@@ -1334,10 +1525,10 @@ const mobileNavItems = [
   }
 
   .resume-modal-header {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    gap: 0.75rem;
     padding: 0.9rem 1.25rem;
     background: #FFFFFF;
     border-bottom: 1px solid #E5EEF9;
@@ -1348,6 +1539,10 @@ const mobileNavItems = [
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .resume-id-text {
     min-width: 0;
   }
 
@@ -1370,6 +1565,9 @@ const mobileNavItems = [
     color: #0B1524;
     line-height: 1.2;
     margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .resume-modal-sub {
@@ -1377,6 +1575,7 @@ const mobileNavItems = [
     font-weight: 500;
     color: #64748B;
     margin: 0.1rem 0 0;
+    white-space: nowrap;
   }
 
   .resume-modal-actions {
@@ -1389,6 +1588,7 @@ const mobileNavItems = [
   .resume-open-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.4rem;
     height: 38px;
     padding: 0 1rem;
@@ -1398,6 +1598,7 @@ const mobileNavItems = [
     color: #142336;
     font-size: 0.84rem;
     font-weight: 600;
+    white-space: nowrap;
     transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.24s ease;
   }
 
@@ -1410,6 +1611,7 @@ const mobileNavItems = [
   .resume-download-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.45rem;
     height: 38px;
     padding: 0 1.2rem;
@@ -1418,6 +1620,7 @@ const mobileNavItems = [
     color: #0B1524;
     font-size: 0.84rem;
     font-weight: 700;
+    white-space: nowrap;
     box-shadow: 0 6px 16px -6px rgba(109, 175, 253, 0.55);
     transition: background-color 0.24s ease, color 0.24s ease, transform 0.24s ease;
   }
@@ -1439,6 +1642,7 @@ const mobileNavItems = [
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    flex-shrink: 0;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
@@ -1448,24 +1652,11 @@ const mobileNavItems = [
     color: #FFFFFF;
   }
 
-  .resume-mobile-note {
-    display: none;
-    padding: 0.55rem 1rem;
-    background: #F4F8FE;
-    border-bottom: 1px solid #E2ECF7;
-    font-size: 0.78rem;
-    color: #475569;
-    text-align: center;
-  }
-
-  .resume-mobile-note strong {
-    color: #142336;
-  }
-
   .resume-viewer-body {
     flex: 1;
     min-height: 0;
     background: #EEF3FA;
+    overflow: hidden;
   }
 
   .resume-iframe {
@@ -1476,36 +1667,187 @@ const mobileNavItems = [
     background: #EEF3FA;
   }
 
+  /* Native Mobile Resume Document (Hidden on Desktop, Clean Scrollable View on Mobile) */
+  .resume-mobile-doc {
+    display: none;
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #FFFFFF;
+    padding: 1.25rem 1.15rem 2rem;
+    color: #0B1524;
+  }
+
+  .rmd-head {
+    text-align: center;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1.5px solid #E5EEF9;
+  }
+
+  .rmd-head h3 {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    color: #0B1524;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.25rem;
+  }
+
+  .rmd-role {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #142336;
+    margin-bottom: 0.35rem;
+  }
+
+  .rmd-contact {
+    font-size: 0.78rem;
+    color: #64748B;
+    line-height: 1.45;
+  }
+
+  .rmd-section {
+    margin-bottom: 1.15rem;
+  }
+
+  .rmd-section h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #4B97EE;
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.65rem;
+    border-bottom: 1px solid #E8F0FA;
+  }
+
+  .rmd-section p,
+  .rmd-section li {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: #334155;
+  }
+
+  .rmd-section ul {
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .rmd-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .rmd-tags span {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #142336;
+    background: #F1F6FD;
+    border: 1px solid #DCEBFE;
+    padding: 0.28rem 0.62rem;
+    border-radius: 9999px;
+  }
+
+  .rmd-job {
+    margin-bottom: 0.9rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 12px;
+    background: #F9FBFE;
+    border: 1px solid #E6EFFA;
+  }
+
+  .rmd-job-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .rmd-job-top strong {
+    font-size: 0.88rem;
+    color: #0B1524;
+    line-height: 1.3;
+  }
+
+  .rmd-job-top span {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #4B97EE;
+  }
+
+  .rmd-job-org {
+    font-size: 0.76rem !important;
+    color: #64748B !important;
+    margin-bottom: 0.45rem;
+  }
+
+  .rmd-edu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .rmd-edu strong {
+    font-size: 0.86rem;
+    color: #0B1524;
+  }
+
+  .rmd-edu span {
+    font-size: 0.78rem;
+    color: #64748B;
+  }
+
+  @media (max-width: 768px) {
+    .resume-iframe {
+      display: none;
+    }
+    .resume-mobile-doc {
+      display: block;
+    }
+  }
+
   @media (max-width: 640px) {
     .resume-modal {
-      padding: 0.6rem;
+      padding: 0.5rem;
     }
     .resume-dialog {
       height: 92dvh;
       border-radius: 18px;
     }
     .resume-modal-header {
-      padding: 0.75rem 0.9rem;
+      grid-template-columns: 1fr auto;
+      row-gap: 0.75rem;
+      padding: 0.85rem 1rem;
     }
-    .resume-mobile-note {
-      display: block;
-    }
-    .resume-modal-sub {
-      display: none;
-    }
-    .resume-open-btn {
-      padding: 0 0.75rem;
-      height: 36px;
-      font-size: 0.8rem;
-    }
-    .resume-download-btn {
-      padding: 0 0.9rem;
-      height: 36px;
-      font-size: 0.8rem;
+    .resume-modal-identity {
+      grid-column: 1;
+      grid-row: 1;
     }
     .resume-close-btn {
+      grid-column: 2;
+      grid-row: 1;
       width: 36px;
       height: 36px;
+    }
+    .resume-modal-actions {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      width: 100%;
+    }
+    .resume-open-btn,
+    .resume-download-btn {
+      width: 100%;
+      height: 40px;
+      padding: 0 0.75rem;
+      font-size: 0.84rem;
     }
   }
 </style>
@@ -1545,7 +1887,7 @@ const mobileNavItems = [
 
   const openResumeModal = () => {
     if (!resumeModal) return;
-    if (resumeFrame && !resumeFrame.src && resumeFrame.dataset.src) {
+    if (window.innerWidth > 768 && resumeFrame && !resumeFrame.src && resumeFrame.dataset.src) {
       resumeFrame.src = resumeFrame.dataset.src;
     }
     resumeModal.classList.add('is-open');
